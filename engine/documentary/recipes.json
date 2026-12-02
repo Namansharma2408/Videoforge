@@ -1,0 +1,599 @@
+{
+  "version": "1.0",
+  "recipes": [
+    {
+      "id": "macro_edge_reveal",
+      "story_function": "Introduce the physical object before naming it",
+      "action_end_state": "A narrow highlight travels across a package edge and uncovers etched geometry",
+      "camera_movement": "slow macro push",
+      "composition": "edge enters lower-left; die remains withheld until final third",
+      "lighting": "single hard rim, soft negative fill, restrained bloom",
+      "duration_seconds": "6-10",
+      "asset_requirements": "schematic chip model",
+      "transition": "match cut on edge highlight",
+      "sound_cues": "low filtered room tone, one restrained reveal swell",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "No branded markings; reveal must read at 720p",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    },
+    {
+      "id": "die_surface_orbit",
+      "story_function": "Establish die as a designed surface",
+      "action_end_state": "Orbit a few degrees as light reveals layered ceramic and metal",
+      "camera_movement": "short controlled orbit",
+      "composition": "die off-center with negative space for narration captions",
+      "lighting": "cool key, warm pin bounce, black flags",
+      "duration_seconds": "7-12",
+      "asset_requirements": "schematic die model",
+      "transition": "cut on orbit direction",
+      "sound_cues": "subtle metallic texture, no UI bleeps",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "Keep silhouette stable; labels are absent",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    },
+    {
+      "id": "contact_rack_focus",
+      "story_function": "Suggest electrical connection",
+      "action_end_state": "Focus shifts from one contact to a distant row",
+      "camera_movement": "locked macro with focus pull",
+      "composition": "one contact sharp foreground, repeating contacts recede",
+      "lighting": "thin strip highlight, dark field",
+      "duration_seconds": "5-8",
+      "asset_requirements": "contact geometry",
+      "transition": "sound bridge into next shot",
+      "sound_cues": "soft electrical tick at focus landing",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "Avoid unreadable fake microtext",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    },
+    {
+      "id": "package_exploded_stack",
+      "story_function": "Explain package layers",
+      "action_end_state": "Substrate, die, and lid separate along one axis then settle",
+      "camera_movement": "straight axial separation",
+      "composition": "centered vertical stack; no layer crosses another",
+      "lighting": "separate rim colors per material",
+      "duration_seconds": "8-14",
+      "asset_requirements": "labeled schematic layers",
+      "transition": "match cut on top layer",
+      "sound_cues": "three quiet mechanical releases",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "Every part remains physically ordered",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    },
+    {
+      "id": "die_cross_section",
+      "story_function": "Reveal hidden structure",
+      "action_end_state": "A clean cutaway exposes memory and compute regions",
+      "camera_movement": "slow lateral track",
+      "composition": "cut face occupies two-thirds frame",
+      "lighting": "cool interior glow; physically motivated falloff",
+      "duration_seconds": "8-14",
+      "asset_requirements": "schematic cutaway model",
+      "transition": "wipe via real occluding edge",
+      "sound_cues": "low tonal pulse as regions appear",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "Label as simplified architecture",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    },
+    {
+      "id": "circuit_trace_follow",
+      "story_function": "Connect regions causally",
+      "action_end_state": "One signal path illuminates from source to destination",
+      "camera_movement": "tracking along path",
+      "composition": "path leads foreground to background",
+      "lighting": "localized emission, ambient near-black",
+      "duration_seconds": "6-11",
+      "asset_requirements": "circuit path geometry",
+      "transition": "match cut along path direction",
+      "sound_cues": "soft traveling air texture",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "One path only; no arbitrary blinking",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    },
+    {
+      "id": "silicon_wafer_sweep",
+      "story_function": "Move from device to manufacturing scale",
+      "action_end_state": "Camera glides across repeating die outlines",
+      "camera_movement": "slow overhead dolly",
+      "composition": "strong diagonal repetition with one hero die",
+      "lighting": "grazing cool light and controlled speculars",
+      "duration_seconds": "7-12",
+      "asset_requirements": "wafer illustration or licensed photo",
+      "transition": "dissolve on repeated geometry",
+      "sound_cues": "wide clean mechanical ambience",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "Generated wafer is labeled reconstruction",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    },
+    {
+      "id": "thermal_load_bloom",
+      "story_function": "Show workload as heat",
+      "action_end_state": "A bounded region warms as compute activity rises",
+      "camera_movement": "locked macro, gentle push",
+      "composition": "hotspot small and legible; surrounding board stays dark",
+      "lighting": "red only at active region; no full-frame neon",
+      "duration_seconds": "6-10",
+      "asset_requirements": "simulation-derived activity mask",
+      "transition": "cut on peak",
+      "sound_cues": "low harmonic rise, no literal fan claim",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "Color key is consistent across episode",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    },
+    {
+      "id": "memory_tier_descent",
+      "story_function": "Explain hierarchy by distance",
+      "action_end_state": "Camera descends through cache, memory, and storage layers",
+      "camera_movement": "vertical tracking move",
+      "composition": "three distinct planes with clear depth order",
+      "lighting": "cool top, neutral mid, amber far tier",
+      "duration_seconds": "8-13",
+      "asset_requirements": "schematic tier model",
+      "transition": "J-cut narration across descent",
+      "sound_cues": "three soft tonal layers",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "Do not imply exact physical placement",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    },
+    {
+      "id": "silhouette_pullback",
+      "story_function": "Return from detail to whole",
+      "action_end_state": "Camera withdraws until complete object resolves in darkness",
+      "camera_movement": "slow pullback",
+      "composition": "hero object centered late; generous black margins",
+      "lighting": "rim light narrows as camera retreats",
+      "duration_seconds": "7-12",
+      "asset_requirements": "same persistent chip asset",
+      "transition": "visual match to opening frame",
+      "sound_cues": "score releases into room tone",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "End frame must connect to opening composition",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    },
+    {
+      "id": "parallel_task_wave",
+      "story_function": "Compare idealized worker capacity",
+      "action_end_state": "Task tokens move in deterministic waves through 4 and 32 lanes",
+      "camera_movement": "graphic camera drift only",
+      "composition": "two open fields share baseline; no dashboard cards",
+      "lighting": "dark blue-black, red/cyan restrained semantic pair",
+      "duration_seconds": "10-16",
+      "asset_requirements": "seeded tasks and fixed-duration model",
+      "transition": "cut on completed wave",
+      "sound_cues": "subtle pulse on wave boundary",
+      "engines": [
+        "html",
+        "remotion"
+      ],
+      "quality_constraints": "Counts equal computed assignments; overhead caveat visible",
+      "execution_templates": {
+        "html": "parallel_workers",
+        "remotion": "parallel_workers"
+      }
+    },
+    {
+      "id": "queue_to_lanes",
+      "story_function": "Show scheduling as assignment",
+      "action_end_state": "One queue fans into available worker lanes",
+      "camera_movement": "left-to-right tracking",
+      "composition": "queue at left, lanes fill toward right",
+      "lighting": "single accent path; dim inactive lanes",
+      "duration_seconds": "7-12",
+      "asset_requirements": "deterministic queue simulation",
+      "transition": "match cut on directional flow",
+      "sound_cues": "soft grainy ticks on batches",
+      "engines": [
+        "html",
+        "remotion"
+      ],
+      "quality_constraints": "No simultaneous task assigned twice",
+      "execution_templates": {
+        "html": "parallel_workers",
+        "remotion": "parallel_workers"
+      }
+    },
+    {
+      "id": "serial_to_parallel_split",
+      "story_function": "Make sequential work visible",
+      "action_end_state": "One serial stream branches into equal independent streams",
+      "camera_movement": "center split reveal",
+      "composition": "single starting stream becomes two balanced fields",
+      "lighting": "key light moves with split",
+      "duration_seconds": "8-13",
+      "asset_requirements": "fixed seeded task set",
+      "transition": "split match cut",
+      "sound_cues": "stereo widening as branches separate",
+      "engines": [
+        "html",
+        "remotion"
+      ],
+      "quality_constraints": "Both sides complete same task count",
+      "execution_templates": {
+        "html": "parallel_workers",
+        "remotion": "parallel_workers"
+      }
+    },
+    {
+      "id": "latency_vs_throughput",
+      "story_function": "Separate two performance ideas",
+      "action_end_state": "Sparse long task and dense short tasks occupy different tracks",
+      "camera_movement": "locked two-plane composition",
+      "composition": "labels anchor each track; motion supplies comparison",
+      "lighting": "neutral text, one accent per concept",
+      "duration_seconds": "9-14",
+      "asset_requirements": "parameterized task durations",
+      "transition": "audio L-cut",
+      "sound_cues": "contrasting sparse/dense event cadence",
+      "engines": [
+        "html",
+        "remotion"
+      ],
+      "quality_constraints": "Do not collapse latency and throughput into one metric",
+      "execution_templates": {
+        "html": "parallel_workers",
+        "remotion": "parallel_workers"
+      }
+    },
+    {
+      "id": "cache_hit_miss",
+      "story_function": "Show a request taking two paths",
+      "action_end_state": "First request descends; repeat request resolves at cache",
+      "camera_movement": "top-down tracing move",
+      "composition": "path and cache occupy separate depth planes",
+      "lighting": "green only for hit; red for miss",
+      "duration_seconds": "8-13",
+      "asset_requirements": "explicit cache state simulation",
+      "transition": "match cut on returned token",
+      "sound_cues": "distinct but quiet hit/miss sounds",
+      "engines": [
+        "html",
+        "remotion"
+      ],
+      "quality_constraints": "Second request state must follow first",
+      "execution_templates": {
+        "html": "parallel_workers",
+        "remotion": "parallel_workers"
+      }
+    },
+    {
+      "id": "packet_retransmit",
+      "story_function": "Explain loss and recovery",
+      "action_end_state": "One packet disappears; timer triggers a single retransmission",
+      "camera_movement": "follow packet then hold",
+      "composition": "route stays spatially fixed while one packet changes state",
+      "lighting": "muted cyan path, amber timeout cue",
+      "duration_seconds": "9-15",
+      "asset_requirements": "seeded network state",
+      "transition": "J-cut into acknowledgement",
+      "sound_cues": "timeout hush then one retransmit pulse",
+      "engines": [
+        "html",
+        "remotion"
+      ],
+      "quality_constraints": "No duplicate delivery in receiver state",
+      "execution_templates": {
+        "html": "parallel_workers",
+        "remotion": "parallel_workers"
+      }
+    },
+    {
+      "id": "dns_resolution_path",
+      "story_function": "Trace a name lookup",
+      "action_end_state": "Question traverses cache, resolver, and authoritative response",
+      "camera_movement": "single path-follow",
+      "composition": "nodes anchored in geographic-neutral field",
+      "lighting": "one response color; restrained node glow",
+      "duration_seconds": "9-15",
+      "asset_requirements": "explicit resolver cache state",
+      "transition": "cut on answer return",
+      "sound_cues": "three spatialized pulses",
+      "engines": [
+        "html",
+        "remotion"
+      ],
+      "quality_constraints": "Path labeled illustrative; no universal route claim",
+      "execution_templates": {
+        "html": "parallel_workers",
+        "remotion": "parallel_workers"
+      }
+    },
+    {
+      "id": "tokenizer_merge",
+      "story_function": "Show text becoming token units",
+      "action_end_state": "Characters group into actual tokenizer output spans",
+      "camera_movement": "progressive grouping with fixed camera",
+      "composition": "word stays readable while boundaries form",
+      "lighting": "warm paper white over dark slate",
+      "duration_seconds": "8-14",
+      "asset_requirements": "pinned tokenizer output",
+      "transition": "match cut from glyph to token id",
+      "sound_cues": "quiet grouping ticks",
+      "engines": [
+        "html",
+        "remotion"
+      ],
+      "quality_constraints": "Token IDs must come from selected tokenizer",
+      "execution_templates": {
+        "html": "parallel_workers",
+        "remotion": "parallel_workers"
+      }
+    },
+    {
+      "id": "attention_row_reveal",
+      "story_function": "Explain one attention query",
+      "action_end_state": "One query row weights visible key positions",
+      "camera_movement": "camera tracks a single row",
+      "composition": "matrix crop exposes only relevant row and labels",
+      "lighting": "violet weight ramp with neutral zero cells",
+      "duration_seconds": "8-14",
+      "asset_requirements": "verified numeric matrix",
+      "transition": "shape match to next layer",
+      "sound_cues": "soft tones keyed to strongest weights",
+      "engines": [
+        "html",
+        "remotion"
+      ],
+      "quality_constraints": "Show causal mask where applicable",
+      "execution_templates": {
+        "html": "parallel_workers",
+        "remotion": "parallel_workers"
+      }
+    },
+    {
+      "id": "gradient_step_contour",
+      "story_function": "Show optimization as movement",
+      "action_end_state": "Point steps downhill across a reproducible loss surface",
+      "camera_movement": "slow overhead drift",
+      "composition": "contour path and current point remain legible",
+      "lighting": "one bright trajectory on muted contours",
+      "duration_seconds": "9-15",
+      "asset_requirements": "reproducible toy objective",
+      "transition": "cut at convergence or limit",
+      "sound_cues": "low pulse at each computed step",
+      "engines": [
+        "html",
+        "remotion"
+      ],
+      "quality_constraints": "Numerical state matches plotted function",
+      "execution_templates": {
+        "html": "parallel_workers",
+        "remotion": "parallel_workers"
+      }
+    },
+    {
+      "id": "matrix_dot_product",
+      "story_function": "Build one output from products",
+      "action_end_state": "Matching row and column highlight, multiply, accumulate to one cell",
+      "camera_movement": "gentle push toward selected output",
+      "composition": "large sparse matrix elements; one active row and column",
+      "lighting": "warm highlight on active operands",
+      "duration_seconds": "8-14",
+      "asset_requirements": "real input matrices and computed reference",
+      "transition": "match cut from highlighted cell",
+      "sound_cues": "quiet taps on multiply and sum",
+      "engines": [
+        "manim"
+      ],
+      "quality_constraints": "Every displayed output agrees with reference",
+      "execution_templates": {
+        "manim": "matrix_multiplication"
+      }
+    },
+    {
+      "id": "algorithm_partition",
+      "story_function": "Show recursive partitioning",
+      "action_end_state": "A data range splits and resolves into ordered subranges",
+      "camera_movement": "overhead move",
+      "composition": "one active interval at a time",
+      "lighting": "consistent category hues",
+      "duration_seconds": "8-14",
+      "asset_requirements": "tested sorting implementation",
+      "transition": "match cut on merged range",
+      "sound_cues": "rhythmic but sparse ticks",
+      "engines": [
+        "manim"
+      ],
+      "quality_constraints": "Final order and item conservation verified",
+      "execution_templates": {
+        "manim": "matrix_multiplication"
+      }
+    },
+    {
+      "id": "graph_frontier",
+      "story_function": "Make breadth-first search legible",
+      "action_end_state": "Frontier expands one distance layer at a time",
+      "camera_movement": "short lateral follow",
+      "composition": "source node anchors; previous layers stay subdued",
+      "lighting": "one accent per distance layer",
+      "duration_seconds": "8-14",
+      "asset_requirements": "graph adjacency list",
+      "transition": "cut on destination discovery",
+      "sound_cues": "soft pulse per frontier expansion",
+      "engines": [
+        "manim"
+      ],
+      "quality_constraints": "Visited set prevents repeated expansion",
+      "execution_templates": {
+        "manim": "matrix_multiplication"
+      }
+    },
+    {
+      "id": "gradient_chain_rule",
+      "story_function": "Trace a gradient through operations",
+      "action_end_state": "Derivative contributions travel backward through a tiny graph",
+      "camera_movement": "follow reverse direction",
+      "composition": "forward graph remains visible as context",
+      "lighting": "bright gradient line, low-contrast operators",
+      "duration_seconds": "9-15",
+      "asset_requirements": "autodiff-verified toy graph",
+      "transition": "directional match cut",
+      "sound_cues": "reverse airy motion, no alarm tones",
+      "engines": [
+        "manim"
+      ],
+      "quality_constraints": "Each derivative checked against finite difference",
+      "execution_templates": {
+        "manim": "matrix_multiplication"
+      }
+    },
+    {
+      "id": "attention_qkv",
+      "story_function": "Show scaled dot-product attention",
+      "action_end_state": "QK scores, scaling, softmax, and causal mask resolve in order",
+      "camera_movement": "controlled zoom to one query",
+      "composition": "equation components align with evolving matrix",
+      "lighting": "violet query, cyan key, red mask",
+      "duration_seconds": "10-16",
+      "asset_requirements": "numeric Q/K/V fixture",
+      "transition": "matrix shape match cut",
+      "sound_cues": "four restrained events keyed to operations",
+      "engines": [
+        "manim"
+      ],
+      "quality_constraints": "Numerical softmax and masked weights tested",
+      "execution_templates": {
+        "manim": "matrix_multiplication"
+      }
+    },
+    {
+      "id": "binary_tree_search",
+      "story_function": "Show a decision path",
+      "action_end_state": "Comparisons prune one half at every level",
+      "camera_movement": "follow active branch",
+      "composition": "tree centered with future branches dimmed",
+      "lighting": "active path amber, others neutral",
+      "duration_seconds": "7-12",
+      "asset_requirements": "deterministic search fixture",
+      "transition": "branch direction match cut",
+      "sound_cues": "one quiet tick per comparison",
+      "engines": [
+        "manim"
+      ],
+      "quality_constraints": "Returned index matches reference",
+      "execution_templates": {
+        "manim": "matrix_multiplication"
+      }
+    },
+    {
+      "id": "state_machine_transition",
+      "story_function": "Explain protocol state",
+      "action_end_state": "One input triggers a legal state transition while invalid paths remain dim",
+      "camera_movement": "locked composition with state emphasis",
+      "composition": "state nodes spaced by transition direction",
+      "lighting": "one semantic color per state class",
+      "duration_seconds": "8-13",
+      "asset_requirements": "formal transition table",
+      "transition": "cut on state arrival",
+      "sound_cues": "soft pulse only on valid transition",
+      "engines": [
+        "manim"
+      ],
+      "quality_constraints": "Displayed transitions exist in state model",
+      "execution_templates": {
+        "manim": "matrix_multiplication"
+      }
+    },
+    {
+      "id": "projection_explainer",
+      "story_function": "Clarify dimensionality reduction",
+      "action_end_state": "High-dimensional points project to a labeled 2D view",
+      "camera_movement": "slow orbit around axes",
+      "composition": "projected points and original relation shown in split views",
+      "lighting": "violet points with neutral axes",
+      "duration_seconds": "9-15",
+      "asset_requirements": "fixed projection coordinates",
+      "transition": "axis match cut",
+      "sound_cues": "soft spatial air bed",
+      "engines": [
+        "threejs",
+        "html",
+        "remotion"
+      ],
+      "quality_constraints": "Explicitly label projection as lossy",
+      "execution_templates": {
+        "threejs": "attention_heatmap",
+        "html": "attention_heatmap",
+        "remotion": "attention_heatmap"
+      }
+    },
+    {
+      "id": "data_center_scale",
+      "story_function": "Convey scale through repeated depth",
+      "action_end_state": "Camera passes a foreground rack as rows recede",
+      "camera_movement": "slow dolly through aisle",
+      "composition": "strong vanishing point, one readable foreground anchor",
+      "lighting": "cool practical lights with warm status accents",
+      "duration_seconds": "8-14",
+      "asset_requirements": "licensed footage or labeled synthetic reconstruction",
+      "transition": "J-cut into infrastructure context",
+      "sound_cues": "ventilation ambience, restrained",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "No invented facility identity or measured scale",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    },
+    {
+      "id": "server_rack_insert",
+      "story_function": "Ground abstraction in hardware",
+      "action_end_state": "A single rack detail reveals airflow and status activity",
+      "camera_movement": "slow lateral track",
+      "composition": "one rack, no cluttered wall of blinking LEDs",
+      "lighting": "controlled practicals; modest highlights",
+      "duration_seconds": "6-11",
+      "asset_requirements": "licensed footage/model",
+      "transition": "match cut to airflow visualization",
+      "sound_cues": "low fan bed",
+      "engines": [
+        "blender"
+      ],
+      "quality_constraints": "Avoid sci-fi neon and random blinking",
+      "execution_templates": {
+        "blender": "gpu_macro_reveal"
+      }
+    }
+  ]
+}

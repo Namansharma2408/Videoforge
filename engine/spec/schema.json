@@ -1,0 +1,3468 @@
+{
+  "$defs": {
+    "AnalyticsTags": {
+      "additionalProperties": false,
+      "properties": {
+        "series": {
+          "title": "Series",
+          "type": "string"
+        },
+        "format": {
+          "title": "Format",
+          "type": "string"
+        },
+        "style": {
+          "title": "Style",
+          "type": "string"
+        },
+        "topic": {
+          "title": "Topic",
+          "type": "string"
+        },
+        "subtopic": {
+          "default": "",
+          "title": "Subtopic",
+          "type": "string"
+        },
+        "level": {
+          "title": "Level",
+          "type": "string"
+        },
+        "visual": {
+          "title": "Visual",
+          "type": "string"
+        },
+        "extra": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra",
+          "type": "array"
+        }
+      },
+      "required": [
+        "series",
+        "format",
+        "style",
+        "topic",
+        "level",
+        "visual"
+      ],
+      "title": "AnalyticsTags",
+      "type": "object"
+    },
+    "AudioCfg": {
+      "additionalProperties": false,
+      "properties": {
+        "music": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MusicCfg"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sfx": {
+          "default": true,
+          "title": "Sfx",
+          "type": "boolean"
+        },
+        "sfx_volume_db": {
+          "default": -18,
+          "maximum": -6,
+          "minimum": -30,
+          "title": "Sfx Volume Db",
+          "type": "number"
+        }
+      },
+      "title": "AudioCfg",
+      "type": "object"
+    },
+    "Background": {
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "default": "plain",
+          "enum": [
+            "plain",
+            "soft_grid",
+            "dots",
+            "gradient"
+          ],
+          "title": "Style",
+          "type": "string"
+        },
+        "color_token": {
+          "default": "bg_1",
+          "title": "Color Token",
+          "type": "string"
+        }
+      },
+      "title": "Background",
+      "type": "object"
+    },
+    "Beat": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{1,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "enum": [
+                "scene_start",
+                "scene_end"
+              ],
+              "type": "string"
+            }
+          ],
+          "title": "At"
+        },
+        "cue": {
+          "title": "Cue",
+          "type": "string"
+        },
+        "args": {
+          "additionalProperties": true,
+          "title": "Args",
+          "type": "object"
+        },
+        "animation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Animation"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "maximum": 4.0,
+              "minimum": 0.15,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        },
+        "lead": {
+          "anyOf": [
+            {
+              "maximum": 0.5,
+              "minimum": -0.5,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lead"
+        },
+        "sfx": {
+          "anyOf": [
+            {
+              "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sfx"
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "cue"
+      ],
+      "title": "Beat",
+      "type": "object"
+    },
+    "GlossaryItem": {
+      "additionalProperties": false,
+      "properties": {
+        "term": {
+          "title": "Term",
+          "type": "string"
+        },
+        "defined_in": {
+          "pattern": "^[a-z][a-z0-9_]{1,47}$",
+          "title": "Defined In",
+          "type": "string"
+        }
+      },
+      "required": [
+        "term",
+        "defined_in"
+      ],
+      "title": "GlossaryItem",
+      "type": "object"
+    },
+    "Mascot": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "position": {
+          "default": "bottom_right",
+          "enum": [
+            "bottom_right",
+            "bottom_left"
+          ],
+          "title": "Position",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Mascot",
+      "type": "object"
+    },
+    "Meta": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "slug": {
+          "pattern": "^[a-z][a-z0-9_]{1,47}$",
+          "title": "Slug",
+          "type": "string"
+        },
+        "language": {
+          "const": "en",
+          "default": "en",
+          "title": "Language",
+          "type": "string"
+        },
+        "subject": {
+          "enum": [
+            "english",
+            "maths",
+            "coding",
+            "general"
+          ],
+          "title": "Subject",
+          "type": "string"
+        },
+        "level": {
+          "default": "beginner",
+          "enum": [
+            "beginner",
+            "elementary",
+            "intermediate"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 5000,
+          "title": "Description",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 15,
+          "title": "Tags",
+          "type": "array"
+        },
+        "target_minutes": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 30,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Minutes"
+        },
+        "video_type": {
+          "default": "short_form",
+          "enum": [
+            "short_form",
+            "long_form_tutorial"
+          ],
+          "title": "Video Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "slug",
+        "subject"
+      ],
+      "title": "Meta",
+      "type": "object"
+    },
+    "MusicCfg": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "volume_db": {
+          "default": -24,
+          "maximum": -12,
+          "minimum": -40,
+          "title": "Volume Db",
+          "type": "number"
+        },
+        "duck": {
+          "default": true,
+          "title": "Duck",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "MusicCfg",
+      "type": "object"
+    },
+    "Output": {
+      "additionalProperties": false,
+      "properties": {
+        "resolution": {
+          "default": "1920x1080",
+          "enum": [
+            "854x480",
+            "1280x720",
+            "1920x1080",
+            "2560x1440",
+            "3840x2160",
+            "1080x1920",
+            "1440x2560",
+            "2160x3840"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "fps": {
+          "default": 60,
+          "enum": [
+            15,
+            24,
+            30,
+            60
+          ],
+          "title": "Fps",
+          "type": "integer"
+        },
+        "formats": {
+          "items": {
+            "enum": [
+              "mp4",
+              "srt",
+              "vtt",
+              "thumbnail",
+              "chapters"
+            ],
+            "type": "string"
+          },
+          "title": "Formats",
+          "type": "array"
+        },
+        "burn_captions": {
+          "default": false,
+          "title": "Burn Captions",
+          "type": "boolean"
+        }
+      },
+      "title": "Output",
+      "type": "object"
+    },
+    "Publish": {
+      "additionalProperties": false,
+      "description": "Upload package built by `vf pack SPEC` from a finished render (engine/compose/pack.py).",
+      "properties": {
+        "folder": {
+          "title": "Folder",
+          "type": "string"
+        },
+        "source": {
+          "default": "",
+          "title": "Source",
+          "type": "string"
+        },
+        "file_title": {
+          "title": "File Title",
+          "type": "string"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublishIndex"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "youtube": {
+          "$ref": "#/$defs/PublishText"
+        },
+        "instagram": {
+          "$ref": "#/$defs/PublishText"
+        },
+        "cover": {
+          "$ref": "#/$defs/PublishCover"
+        }
+      },
+      "required": [
+        "folder",
+        "file_title",
+        "youtube",
+        "instagram",
+        "cover"
+      ],
+      "title": "Publish",
+      "type": "object"
+    },
+    "PublishCover": {
+      "additionalProperties": false,
+      "description": "Cover made from a real video frame: blurred backdrop, the frame's visual band, pill + headline (`accent` words\nin the accent colour), kicker, footer and handle. `style` colours are [r, g, b].",
+      "properties": {
+        "layout": {
+          "const": "frame_headline",
+          "default": "frame_headline",
+          "title": "Layout",
+          "type": "string"
+        },
+        "style": {
+          "additionalProperties": true,
+          "title": "Style",
+          "type": "object"
+        },
+        "frame_t": {
+          "title": "Frame T",
+          "type": "number"
+        },
+        "hero_band": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Hero Band",
+          "type": "array"
+        },
+        "badge": {
+          "title": "Badge",
+          "type": "string"
+        },
+        "headline": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Headline",
+          "type": "array"
+        },
+        "accent": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Accent",
+          "type": "array"
+        },
+        "kicker": {
+          "default": "",
+          "title": "Kicker",
+          "type": "string"
+        },
+        "footer": {
+          "title": "Footer",
+          "type": "string"
+        },
+        "handle": {
+          "title": "Handle",
+          "type": "string"
+        }
+      },
+      "required": [
+        "style",
+        "frame_t",
+        "hero_band",
+        "badge",
+        "headline",
+        "footer",
+        "handle"
+      ],
+      "title": "PublishCover",
+      "type": "object"
+    },
+    "PublishIndex": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "default": "data/output/uploading/index.csv",
+          "title": "Path",
+          "type": "string"
+        },
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "slug": {
+          "title": "Slug",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "slug"
+      ],
+      "title": "PublishIndex",
+      "type": "object"
+    },
+    "PublishText": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "default": "",
+          "maxLength": 100,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 5000,
+          "title": "Description",
+          "type": "string"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "caption": {
+          "default": "",
+          "maxLength": 2200,
+          "title": "Caption",
+          "type": "string"
+        }
+      },
+      "title": "PublishText",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{1,47}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "template": {
+          "type": "string",
+          "enum": [
+            "algorithm_sort_search",
+            "analogy",
+            "array_3d",
+            "bar_chart_3d",
+            "callout_tip",
+            "code_before_after",
+            "code_trace",
+            "code_walkthrough",
+            "compare_3d",
+            "compare_two",
+            "concept_intro",
+            "data_structure",
+            "definition",
+            "dialogue",
+            "donut_chart_3d",
+            "equation_steps",
+            "flow_3d",
+            "flowchart",
+            "fraction_visual",
+            "grammar_rule",
+            "graph_3d",
+            "graph_plot",
+            "hook_question",
+            "icon_hero_3d",
+            "image_gallery_3d",
+            "line_chart_3d",
+            "list_reveal",
+            "number_line",
+            "outro_cta",
+            "proof_flow",
+            "quiz_question",
+            "recap",
+            "scene3d",
+            "sentence_builder",
+            "shape_geometry",
+            "stack_3d",
+            "step_by_step",
+            "surface_3d",
+            "table_pattern",
+            "terminal_demo",
+            "timeline_3d",
+            "title_card",
+            "tree_3d",
+            "word_card",
+            "word_family",
+            "word_problem"
+          ]
+        },
+        "chapter": {
+          "anyOf": [
+            {
+              "maxLength": 60,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chapter"
+        },
+        "footer": {
+          "anyOf": [
+            {
+              "maxLength": 48,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Footer"
+        },
+        "narration": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "voice": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VoiceOverride"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "content": {
+          "type": "object"
+        },
+        "beats": {
+          "items": {
+            "$ref": "#/$defs/Beat"
+          },
+          "maxItems": 40,
+          "title": "Beats",
+          "type": "array"
+        },
+        "transition_out": {
+          "$ref": "#/$defs/Transition"
+        },
+        "background": {
+          "$ref": "#/$defs/Background"
+        },
+        "captions": {
+          "default": true,
+          "title": "Captions",
+          "type": "boolean"
+        },
+        "lead_in": {
+          "anyOf": [
+            {
+              "maximum": 2.0,
+              "minimum": 0.2,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lead In"
+        },
+        "tail": {
+          "anyOf": [
+            {
+              "maximum": 3.0,
+              "minimum": 0.4,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tail"
+        }
+      },
+      "required": [
+        "id",
+        "template",
+        "narration",
+        "content"
+      ],
+      "title": "Scene",
+      "type": "object",
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "algorithm_sort_search"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "algorithm": {
+                      "type": "string",
+                      "enum": [
+                        "bubble_sort",
+                        "selection_sort",
+                        "insertion_sort",
+                        "linear_search",
+                        "binary_search"
+                      ]
+                    },
+                    "target": {},
+                    "values": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      },
+                      "minItems": 4,
+                      "maxItems": 10
+                    }
+                  },
+                  "required": [
+                    "algorithm",
+                    "values"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "analogy"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "left": {
+                      "type": "object",
+                      "properties": {
+                        "asset": {
+                          "type": "string",
+                          "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                        },
+                        "label": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "asset",
+                        "label"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "relation": {
+                      "type": "string"
+                    },
+                    "right": {
+                      "type": "object",
+                      "properties": {
+                        "asset": {
+                          "type": "string",
+                          "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                        },
+                        "label": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "asset",
+                        "label"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "left",
+                    "right"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "array_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "camera": {},
+                    "data": {},
+                    "highlight": {},
+                    "items": {},
+                    "label": {
+                      "type": "string"
+                    },
+                    "look": {},
+                    "name": {
+                      "type": "string"
+                    },
+                    "pointers": {},
+                    "show_index": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "values": {
+                      "oneOf": [
+                        {
+                          "type": "array"
+                        },
+                        {
+                          "type": "object"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "values"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "items"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "data"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "bar_chart_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "bars": {},
+                    "camera": {},
+                    "data": {},
+                    "highlight": {},
+                    "items": {},
+                    "look": {},
+                    "shape": {
+                      "type": "string"
+                    },
+                    "show_grid": {
+                      "type": "boolean"
+                    },
+                    "single_color": {},
+                    "sort": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "unit": {},
+                    "values": {
+                      "oneOf": [
+                        {
+                          "type": "array"
+                        },
+                        {
+                          "type": "object"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "data"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "bars"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "values"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "items"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "callout_tip"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "icon": {
+                      "type": "string",
+                      "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "tip",
+                        "warning",
+                        "remember",
+                        "fun_fact"
+                      ]
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "code_before_after"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "after": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "before": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "changed_after": {},
+                    "changed_before": {},
+                    "language": {
+                      "type": "string",
+                      "enum": [
+                        "python",
+                        "notebook",
+                        "javascript",
+                        "java",
+                        "c",
+                        "cpp",
+                        "html",
+                        "css",
+                        "sql",
+                        "bash"
+                      ]
+                    },
+                    "title_after": {
+                      "type": "string"
+                    },
+                    "title_before": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "after",
+                    "before",
+                    "language"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "code_trace"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "console": {
+                      "type": "boolean"
+                    },
+                    "language": {
+                      "type": "string",
+                      "enum": [
+                        "python",
+                        "notebook",
+                        "javascript",
+                        "java",
+                        "c",
+                        "cpp",
+                        "html",
+                        "css",
+                        "sql",
+                        "bash"
+                      ]
+                    },
+                    "trace": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "const": "auto"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        }
+                      ]
+                    },
+                    "variables": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "initial": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "language",
+                    "trace",
+                    "variables"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "code_walkthrough"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "filename": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "type": "string",
+                      "enum": [
+                        "python",
+                        "notebook",
+                        "javascript",
+                        "java",
+                        "c",
+                        "cpp",
+                        "html",
+                        "css",
+                        "sql",
+                        "bash"
+                      ]
+                    },
+                    "notes": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "output": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "output_layout": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "language"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "compare_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "camera": {},
+                    "left": {},
+                    "look": {},
+                    "right": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "vs_text": {},
+                    "winner": {}
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "left"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "right"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "compare_two"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "left_icon": {},
+                    "left_title": {
+                      "type": "string"
+                    },
+                    "right_icon": {},
+                    "right_title": {
+                      "type": "string"
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "left": {},
+                          "right": {}
+                        },
+                        "required": [
+                          "left",
+                          "right"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "left_title",
+                    "right_title",
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "concept_intro"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "icon": {
+                      "type": "string",
+                      "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                    },
+                    "meaning": {
+                      "type": "string"
+                    },
+                    "term": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "icon",
+                    "meaning",
+                    "term"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "data_structure"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "array",
+                        "stack",
+                        "queue",
+                        "dict",
+                        "linked_list",
+                        "binary_tree"
+                      ]
+                    },
+                    "values": {
+                      "oneOf": [
+                        {
+                          "type": "array",
+                          "maxItems": 8
+                        },
+                        {
+                          "type": "object"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "values"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "definition"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "definition": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "type": "string"
+                    },
+                    "icon": {
+                      "type": "string",
+                      "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                    },
+                    "term": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "definition",
+                    "term"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "dialogue"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "lines": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "speaker": {
+                            "type": "integer",
+                            "enum": [
+                              0,
+                              1
+                            ]
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "speaker",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "speakers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "avatar": {
+                            "type": "string",
+                            "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "avatar",
+                          "name"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "lines",
+                    "speakers"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "donut_chart_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "camera": {},
+                    "center_text": {},
+                    "data": {},
+                    "highlight": {},
+                    "items": {},
+                    "look": {},
+                    "percent": {},
+                    "slices": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "unit": {},
+                    "values": {
+                      "oneOf": [
+                        {
+                          "type": "array"
+                        },
+                        {
+                          "type": "object"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "data"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "slices"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "values"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "items"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "equation_steps"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "note": {},
+                          "parts": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "parts"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "verify": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "steps"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "flow_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "camera": {},
+                    "direction": {},
+                    "highlight": {},
+                    "icons": {},
+                    "items": {},
+                    "look": {},
+                    "nodes": {},
+                    "numbered": {},
+                    "packets": {},
+                    "steps": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "steps"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "items"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "nodes"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "flowchart"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "edges": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "from": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "to": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "from",
+                          "to"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "nodes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "shape": {
+                            "type": "string",
+                            "enum": [
+                              "start",
+                              "process",
+                              "decision",
+                              "end"
+                            ]
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "edges",
+                    "nodes"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "fraction_visual"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "compare": {
+                      "type": "object",
+                      "properties": {
+                        "denominator": {
+                          "type": "integer"
+                        },
+                        "numerator": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "denominator",
+                        "numerator"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "denominator": {
+                      "type": "integer"
+                    },
+                    "model": {
+                      "type": "string",
+                      "enum": [
+                        "bar",
+                        "circle",
+                        "grid"
+                      ]
+                    },
+                    "numerator": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "denominator",
+                    "model",
+                    "numerator"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "grammar_rule"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "correct": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "incorrect": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rule": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "correct",
+                    "incorrect",
+                    "rule"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "graph_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "camera": {},
+                    "directed": {},
+                    "edges": {},
+                    "highlight": {},
+                    "icons": {},
+                    "layout": {},
+                    "links": {},
+                    "look": {},
+                    "nodes": {},
+                    "path": {},
+                    "start": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "traverse": {}
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "nodes"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "edges"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "links"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "graph_plot"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "functions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "color_token": {
+                            "type": "string"
+                          },
+                          "expr": {
+                            "type": "string"
+                          },
+                          "label": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "expr"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "show_grid": {
+                      "type": "boolean"
+                    },
+                    "x_range": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "y_range": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "required": [
+                    "functions",
+                    "x_range",
+                    "y_range"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "hook_question"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "icon": {
+                      "type": "string",
+                      "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                    },
+                    "question": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "question"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "icon_hero_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "camera": {},
+                    "caption": {},
+                    "color": {},
+                    "icon": {
+                      "type": "string",
+                      "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                    },
+                    "items": {},
+                    "label": {
+                      "type": "string"
+                    },
+                    "look": {},
+                    "meaning": {
+                      "type": "string"
+                    },
+                    "related": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "term": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "label"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "term"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "text"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "icon"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "image_gallery_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "camera": {},
+                    "highlight": {},
+                    "images": {},
+                    "items": {},
+                    "layout": {},
+                    "look": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "images"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "items"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "line_chart_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "area": {},
+                    "camera": {},
+                    "data": {},
+                    "highlight": {},
+                    "look": {},
+                    "points": {},
+                    "series": {},
+                    "smooth": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "unit": {},
+                    "values": {
+                      "oneOf": [
+                        {
+                          "type": "array"
+                        },
+                        {
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "x_labels": {},
+                    "y_min": {}
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "series"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "data"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "values"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "points"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "list_reveal"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "icon": {
+                            "type": "string",
+                            "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "number_line"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "intervals": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "closed_left": {
+                            "type": "boolean"
+                          },
+                          "closed_right": {
+                            "type": "boolean"
+                          },
+                          "from": {
+                            "type": "number"
+                          },
+                          "to": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "from",
+                          "to"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "jumps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "from": {
+                            "type": "number"
+                          },
+                          "label": {
+                            "type": "string"
+                          },
+                          "to": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "from",
+                          "to"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "max": {
+                      "type": "number"
+                    },
+                    "min": {
+                      "type": "number"
+                    },
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "step": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "max",
+                    "min",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "outro_cta"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "headline": {
+                      "type": "string"
+                    },
+                    "next_video_title": {
+                      "type": "string"
+                    },
+                    "subline": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "headline"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "proof_flow"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "statements": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "reason": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "reason",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "statements"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "quiz_question"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "correct_index": {
+                      "type": "integer"
+                    },
+                    "countdown_seconds": {},
+                    "explanation": {},
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "icon": {
+                            "type": "string",
+                            "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "question": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "correct_index",
+                    "explanation",
+                    "options",
+                    "question"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "recap"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "points": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "icon": {
+                            "type": "string",
+                            "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "points"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "scene3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "assets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "fit_size": {},
+                          "name": {
+                            "type": "string"
+                          },
+                          "position": {},
+                          "ref": {},
+                          "rotation": {},
+                          "scale": {}
+                        },
+                        "required": [
+                          "ref"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "camera": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "distance": {},
+                          "fill": {},
+                          "height": {},
+                          "orbit_degrees": {},
+                          "shot": {},
+                          "target_z": {}
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    },
+                    "engine": {},
+                    "environment": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "color": {},
+                          "color_token": {
+                            "type": "string"
+                          },
+                          "fog": {},
+                          "ground": {},
+                          "ground_color": {}
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    },
+                    "label": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "color": {},
+                          "position": {},
+                          "size": {},
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "lighting": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "energy": {},
+                          "fill_color": {},
+                          "key_color": {},
+                          "preset": {},
+                          "rim_color": {}
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    },
+                    "motion": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "intro": {},
+                          "intro_seconds": {},
+                          "turntable_degrees": {}
+                        },
+                        "required": [],
+                        "additionalProperties": false
+                      }
+                    },
+                    "samples": {},
+                    "view_transform": {}
+                  },
+                  "required": [
+                    "assets"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "sentence_builder"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "show_pos_colors": {
+                      "type": "boolean"
+                    },
+                    "words": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pos": {
+                            "type": "string",
+                            "enum": [
+                              "noun",
+                              "verb",
+                              "adjective",
+                              "adverb",
+                              "pronoun",
+                              "preposition",
+                              "conjunction",
+                              "article"
+                            ]
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "words"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "shape_geometry"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "dims": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "formula": {
+                      "type": "string"
+                    },
+                    "labels": {},
+                    "shape": {
+                      "type": "string"
+                    },
+                    "show_angles": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "dims",
+                    "shape"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "stack_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "camera": {},
+                    "highlight": {},
+                    "icons": {},
+                    "items": {},
+                    "layers": {},
+                    "look": {},
+                    "order": {},
+                    "steps": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "taper": {},
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "layers"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "items"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "steps"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "step_by_step"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "detail": {},
+                          "icon": {
+                            "type": "string",
+                            "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                          },
+                          "title": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "title"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "steps"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "surface_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "camera": {},
+                    "expr": {
+                      "type": "string"
+                    },
+                    "function": {},
+                    "label": {
+                      "type": "string"
+                    },
+                    "look": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "x_range": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    },
+                    "y_range": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      }
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "expr"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "function"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "table_pattern"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "headers": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "headers",
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "terminal_demo"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "commands": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "input": {
+                            "type": "string"
+                          },
+                          "output": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "input"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "prompt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "commands"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "timeline_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "camera": {},
+                    "events": {},
+                    "highlight": {},
+                    "icons": {},
+                    "items": {},
+                    "look": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "events"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "items"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "title_card"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "icon": {
+                      "type": "string",
+                      "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                    },
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "tree_3d"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "camera": {},
+                    "edges": {},
+                    "icons": {},
+                    "kind": {
+                      "type": "string"
+                    },
+                    "look": {},
+                    "path": {},
+                    "root": {
+                      "type": "string"
+                    },
+                    "search": {},
+                    "subtitle": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "traverse": {},
+                    "tree": {},
+                    "values": {
+                      "oneOf": [
+                        {
+                          "type": "array"
+                        },
+                        {
+                          "type": "object"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "tree"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "root"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "values"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "edges"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "word_card"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "example": {
+                      "type": "string"
+                    },
+                    "image": {
+                      "type": "string",
+                      "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$"
+                    },
+                    "part_of_speech": {
+                      "type": "string"
+                    },
+                    "pronunciation": {
+                      "type": "string"
+                    },
+                    "word": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "example",
+                    "image",
+                    "word"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "word_family"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "branches": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "relation": {
+                            "type": "string"
+                          },
+                          "word": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "word"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "root": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "branches",
+                    "root"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "template": {
+                  "const": "word_problem"
+                },
+                "content": {
+                  "type": "object",
+                  "properties": {
+                    "answer": {
+                      "type": "string"
+                    },
+                    "equation": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "numbers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "text"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "story": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "answer",
+                    "equation",
+                    "numbers",
+                    "story"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "template",
+                "content"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Theme": {
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "default": "bright_classroom",
+          "enum": [
+            "bright_classroom",
+            "dark_code",
+            "chalkboard",
+            "paper_notes",
+            "neon_tech",
+            "midnight_technology",
+            "warm_classroom",
+            "modern_science",
+            "minimal_editorial",
+            "vibrant_explainer",
+            "premium_dark",
+            "crimson_noir",
+            "crimson_neon"
+          ],
+          "title": "Preset",
+          "type": "string"
+        },
+        "overrides": {
+          "additionalProperties": {
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "type": "string"
+          },
+          "title": "Overrides",
+          "type": "object"
+        }
+      },
+      "title": "Theme",
+      "type": "object"
+    },
+    "ThumbnailCfg": {
+      "additionalProperties": false,
+      "properties": {
+        "template": {
+          "default": "big_text_icon",
+          "enum": [
+            "big_text_icon",
+            "split_compare",
+            "code_snippet"
+          ],
+          "title": "Template",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 40,
+          "title": "Text",
+          "type": "string"
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "pattern": "^(icon|illus|img|emoji|mascot|music|sfx):[a-z0-9_.-]+(/[a-z0-9_.-]+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icon"
+        },
+        "background_token": {
+          "default": "bg_1",
+          "title": "Background Token",
+          "type": "string"
+        },
+        "badge": {
+          "anyOf": [
+            {
+              "maxLength": 24,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Badge"
+        },
+        "snippet": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Snippet",
+          "type": "array"
+        },
+        "image": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "ThumbnailCfg",
+      "type": "object"
+    },
+    "Transition": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "default": "cut",
+          "enum": [
+            "cut",
+            "crossfade",
+            "slide_push",
+            "wipe",
+            "zoom_through"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "duration": {
+          "default": 0.4,
+          "maximum": 0.4,
+          "minimum": 0.2,
+          "title": "Duration",
+          "type": "number"
+        }
+      },
+      "title": "Transition",
+      "type": "object"
+    },
+    "Voice": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "const": "kokoro",
+          "default": "kokoro",
+          "title": "Provider",
+          "type": "string"
+        },
+        "voice_id": {
+          "default": "af_heart",
+          "title": "Voice Id",
+          "type": "string"
+        },
+        "speed": {
+          "default": 0.95,
+          "maximum": 1.15,
+          "minimum": 0.8,
+          "title": "Speed",
+          "type": "number"
+        }
+      },
+      "title": "Voice",
+      "type": "object"
+    },
+    "VoiceOverride": {
+      "additionalProperties": false,
+      "description": "Per-scene voice override (multi-voice narration).",
+      "properties": {
+        "provider": {
+          "const": "kokoro",
+          "default": "kokoro",
+          "title": "Provider",
+          "type": "string"
+        },
+        "voice_id": {
+          "default": "af_heart",
+          "title": "Voice Id",
+          "type": "string"
+        },
+        "speed": {
+          "default": 0.95,
+          "maximum": 1.15,
+          "minimum": 0.8,
+          "title": "Speed",
+          "type": "number"
+        }
+      },
+      "title": "VoiceOverride",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": {
+      "const": "1.0",
+      "title": "Spec Version",
+      "type": "string"
+    },
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "output": {
+      "$ref": "#/$defs/Output"
+    },
+    "theme": {
+      "$ref": "#/$defs/Theme"
+    },
+    "voice": {
+      "$ref": "#/$defs/Voice"
+    },
+    "audio": {
+      "$ref": "#/$defs/AudioCfg"
+    },
+    "mascot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Mascot"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "thumbnail": {
+      "$ref": "#/$defs/ThumbnailCfg"
+    },
+    "glossary": {
+      "items": {
+        "$ref": "#/$defs/GlossaryItem"
+      },
+      "title": "Glossary",
+      "type": "array"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "maxItems": 60,
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    },
+    "publish": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Publish"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "analytics": {
+      "$ref": "#/$defs/AnalyticsTags"
+    }
+  },
+  "required": [
+    "spec_version",
+    "meta",
+    "thumbnail",
+    "scenes",
+    "analytics"
+  ],
+  "title": "VideoSpec",
+  "type": "object"
+}

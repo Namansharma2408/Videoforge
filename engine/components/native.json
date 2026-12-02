@@ -1,0 +1,867 @@
+[
+  {
+    "id": "hardware.gpu.board",
+    "name": "GPU board macro",
+    "description": "Cyan and copper studio dolly over a procedural board, with traces, memory packages and die.",
+    "category": "hardware",
+    "subcategory": "gpu",
+    "tags": [
+      "cinematic",
+      "technology",
+      "GPU"
+    ],
+    "implementations": {
+      "blender": {
+        "template": "gpu_cinematic",
+        "defaults": {
+          "setup": "board"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "defaults": {},
+    "performance": "heavy",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [
+      "compute.chip_reveal"
+    ],
+    "limitations": [
+      "Illustrative reconstruction. The geometry does not represent a specific manufacturer or device."
+    ]
+  },
+  {
+    "id": "hardware.gpu.exploded",
+    "name": "GPU package exploded view",
+    "description": "Amber stage with separately animated carrier, interconnect and silicon die.",
+    "category": "hardware",
+    "subcategory": "gpu",
+    "tags": [
+      "cinematic",
+      "technology",
+      "GPU"
+    ],
+    "implementations": {
+      "blender": {
+        "template": "gpu_cinematic",
+        "defaults": {
+          "setup": "layers"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "defaults": {},
+    "performance": "heavy",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [
+      "compute.chip_reveal"
+    ],
+    "limitations": [
+      "Illustrative reconstruction. The geometry does not represent a specific manufacturer or device."
+    ]
+  },
+  {
+    "id": "environment.datacenter.aisle",
+    "name": "Server rack aisle",
+    "description": "Steel blue tracking shot with rack modules, vents, indicators and a warm far edge.",
+    "category": "environment",
+    "subcategory": "datacenter",
+    "tags": [
+      "cinematic",
+      "technology",
+      "infrastructure"
+    ],
+    "implementations": {
+      "blender": {
+        "template": "gpu_cinematic",
+        "defaults": {
+          "setup": "aisle"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "defaults": {},
+    "performance": "heavy",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [
+      "compute.chip_reveal"
+    ],
+    "limitations": [
+      "Illustrative reconstruction. The geometry does not represent a specific manufacturer or device."
+    ]
+  },
+  {
+    "id": "hardware.gpu.macro",
+    "name": "GPU silicon reveal",
+    "description": "Low macro dolly past a packaged chip with repeated compute regions and copper contacts.",
+    "category": "hardware",
+    "subcategory": "gpu",
+    "tags": [
+      "cinematic",
+      "technology",
+      "GPU"
+    ],
+    "implementations": {
+      "blender": {
+        "template": "gpu_macro_reveal",
+        "defaults": {}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "defaults": {},
+    "performance": "heavy",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [
+      "compute.chip_reveal"
+    ],
+    "limitations": [
+      "Illustrative reconstruction. The geometry does not represent a specific manufacturer or device."
+    ]
+  },
+  {
+    "id": "math.matrix.product",
+    "name": "Matrix multiplication",
+    "description": "Highlights one dot product and resolves to the calculated 2\u00d72 product.",
+    "category": "math",
+    "subcategory": "matrix",
+    "tags": [],
+    "implementations": {
+      "manim": {
+        "template": "matrix_multiplication",
+        "defaults": {
+          "cinematic": true
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": -9,
+              "maximum": 9
+            }
+          }
+        },
+        "b": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": -9,
+              "maximum": 9
+            }
+          }
+        }
+      }
+    },
+    "defaults": {
+      "a": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "b": [
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    "performance": "medium",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [
+      "compute.matrix_reveal"
+    ],
+    "limitations": [
+      "2\u00d72 signed integer matrices only."
+    ]
+  },
+  {
+    "id": "compute.workers.waves",
+    "name": "Parallel work scheduling",
+    "description": "Compares equal-size jobs across two worker counts and counts completion waves.",
+    "category": "simulation",
+    "subcategory": "workers",
+    "tags": [],
+    "implementations": {
+      "html": {
+        "template": "parallel_workers",
+        "defaults": {}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "defaults": {},
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [
+      "compute.cores_activated",
+      "compute.wave_completed"
+    ],
+    "limitations": [
+      "A fixed 64-task thought experiment comparing four and thirty-two workers. No benchmark or throughput claim."
+    ]
+  },
+  {
+    "id": "network.dns.resolution",
+    "name": "DNS resolver journey",
+    "description": "Animated conceptual packet path with stage labels and timed semantic cues.",
+    "category": "network",
+    "subcategory": "dns",
+    "tags": [],
+    "implementations": {
+      "html": {
+        "template": "network_journey",
+        "defaults": {
+          "stage": "dns"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "defaults": {},
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [
+      "network.dns_query",
+      "network.dns_answer"
+    ],
+    "limitations": [
+      "One simplified HTTPS path, with no modeled transmission latency."
+    ]
+  },
+  {
+    "id": "network.tls.handshake",
+    "name": "TCP and TLS handshake",
+    "description": "Animated conceptual packet path with stage labels and timed semantic cues.",
+    "category": "network",
+    "subcategory": "tls",
+    "tags": [],
+    "implementations": {
+      "html": {
+        "template": "network_journey",
+        "defaults": {
+          "stage": "handshake"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "defaults": {},
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [
+      "network.tcp_open",
+      "network.tls_ready"
+    ],
+    "limitations": [
+      "One simplified HTTPS path, with no modeled transmission latency."
+    ]
+  },
+  {
+    "id": "network.http.delivery",
+    "name": "HTTPS request and response",
+    "description": "Animated conceptual packet path with stage labels and timed semantic cues.",
+    "category": "network",
+    "subcategory": "http",
+    "tags": [],
+    "implementations": {
+      "html": {
+        "template": "network_journey",
+        "defaults": {
+          "stage": "payload"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "defaults": {},
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [
+      "network.request_sent",
+      "network.response_received"
+    ],
+    "limitations": [
+      "One simplified HTTPS path, with no modeled transmission latency."
+    ]
+  },
+  {
+    "id": "ai.attention.causal",
+    "name": "Causal attention",
+    "description": "Scaled scores, masked softmax and weighted value vectors for a small, computed attention row.",
+    "category": "simulation",
+    "subcategory": "attention",
+    "tags": [],
+    "implementations": {
+      "html": {
+        "template": "attention_heatmap",
+        "defaults": {
+          "title": "Compare query with keys",
+          "tokens": [
+            "THE",
+            "CAT",
+            "SAT",
+            "TODAY"
+          ],
+          "query": [
+            1.0,
+            0.5,
+            -0.5
+          ],
+          "keys": [
+            [
+              1.0,
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0,
+              -1.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0
+            ],
+            [
+              2.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "values": [
+            [
+              0.2,
+              0.8,
+              -0.2
+            ],
+            [
+              1.0,
+              0.1,
+              0.3
+            ],
+            [
+              0.4,
+              0.9,
+              0.7
+            ],
+            [
+              -0.8,
+              0.2,
+              1.0
+            ]
+          ],
+          "query_index": 2,
+          "causal_mask": true
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": [
+            "scores",
+            "weights",
+            "context"
+          ]
+        }
+      }
+    },
+    "defaults": {
+      "stage": "weights"
+    },
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [
+      "attention.scores_revealed",
+      "attention.weights_normalized",
+      "attention.context_combined"
+    ],
+    "limitations": [
+      "Single attention row using fixed teaching vectors."
+    ]
+  },
+  {
+    "id": "compute.graph.bfs",
+    "name": "Breadth-first search",
+    "description": "Queue and shortest-path visualization backed by a deterministic BFS trace.",
+    "category": "simulation",
+    "subcategory": "graph",
+    "tags": [],
+    "implementations": {
+      "html": {
+        "template": "bfs_frontier",
+        "defaults": {
+          "title": "Start at A",
+          "graph": {
+            "A": [
+              "B",
+              "C"
+            ],
+            "B": [
+              "A",
+              "D",
+              "E"
+            ],
+            "C": [
+              "A",
+              "F"
+            ],
+            "D": [
+              "B",
+              "G"
+            ],
+            "E": [
+              "B",
+              "G"
+            ],
+            "F": [
+              "C",
+              "G"
+            ],
+            "G": [
+              "D",
+              "E",
+              "F"
+            ]
+          },
+          "positions": {
+            "A": [
+              0.18,
+              0.52
+            ],
+            "B": [
+              0.38,
+              0.32
+            ],
+            "C": [
+              0.38,
+              0.72
+            ],
+            "D": [
+              0.6,
+              0.22
+            ],
+            "E": [
+              0.6,
+              0.43
+            ],
+            "F": [
+              0.6,
+              0.71
+            ],
+            "G": [
+              0.82,
+              0.51
+            ]
+          },
+          "start": "A",
+          "target": "G"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": [
+            "seed",
+            "expand",
+            "path"
+          ]
+        }
+      }
+    },
+    "defaults": {
+      "stage": "expand"
+    },
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [
+      "graph.node_discovered",
+      "graph.frontier_advanced",
+      "graph.shortest_path_found"
+    ],
+    "limitations": [
+      "Fixed teaching graph with unweighted edges."
+    ]
+  },
+  {
+    "id": "audio.electronic.tick",
+    "name": "Electronic tick",
+    "description": "Short high-frequency transient for a state change.",
+    "category": "audio",
+    "subcategory": "electronic",
+    "tags": [],
+    "implementations": {
+      "audio": {
+        "template": "tick",
+        "defaults": {}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "defaults": {
+      "gain": 0.25,
+      "pan": 0
+    },
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [],
+    "limitations": [
+      "Synthesized one-shot cue."
+    ]
+  },
+  {
+    "id": "audio.electronic.chime",
+    "name": "Electronic chime",
+    "description": "A decaying two-part chime for a completed task.",
+    "category": "audio",
+    "subcategory": "electronic",
+    "tags": [],
+    "implementations": {
+      "audio": {
+        "template": "ding",
+        "defaults": {}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "defaults": {
+      "gain": 0.25,
+      "pan": 0
+    },
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [],
+    "limitations": [
+      "Synthesized one-shot cue."
+    ]
+  },
+  {
+    "id": "audio.motion.whoosh",
+    "name": "Transition sweep",
+    "description": "Filtered noise sweep for motion and scene transitions.",
+    "category": "audio",
+    "subcategory": "motion",
+    "tags": [],
+    "implementations": {
+      "audio": {
+        "template": "whoosh_s",
+        "defaults": {}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "defaults": {
+      "gain": 0.25,
+      "pan": 0
+    },
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [],
+    "limitations": [
+      "Synthesized one-shot cue."
+    ]
+  },
+  {
+    "id": "audio.electronic.pop",
+    "name": "Digital pulse",
+    "description": "Quick descending pulse for a small animation accent.",
+    "category": "audio",
+    "subcategory": "electronic",
+    "tags": [],
+    "implementations": {
+      "audio": {
+        "template": "pop",
+        "defaults": {}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "defaults": {
+      "gain": 0.25,
+      "pan": 0
+    },
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [],
+    "limitations": [
+      "Synthesized one-shot cue."
+    ]
+  },
+  {
+    "id": "audio.cinematic.impact",
+    "name": "Cinematic impact",
+    "description": "Low, weighted impact for a reveal.",
+    "category": "audio",
+    "subcategory": "cinematic",
+    "tags": [],
+    "implementations": {
+      "audio": {
+        "template": "impact",
+        "defaults": {}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "defaults": {
+      "gain": 0.25,
+      "pan": 0
+    },
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [],
+    "limitations": [
+      "Synthesized one-shot cue."
+    ]
+  },
+  {
+    "id": "audio.ambience.server_room",
+    "name": "Server ventilation",
+    "description": "Filtered airflow and a low motor tone with short head and tail fades.",
+    "category": "audio",
+    "subcategory": "ambience",
+    "tags": [],
+    "implementations": {
+      "audio": {
+        "template": "server_ventilation",
+        "defaults": {}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "defaults": {
+      "gain": 0.25,
+      "pan": 0
+    },
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [],
+    "limitations": [
+      "Original synthetic sound. Use as an illustrative cue."
+    ]
+  },
+  {
+    "id": "audio.ambience.electrical_room",
+    "name": "Electrical room hum",
+    "description": "Quiet 50 Hz fundamental and two harmonics for an illustrative control room.",
+    "category": "audio",
+    "subcategory": "ambience",
+    "tags": [],
+    "implementations": {
+      "audio": {
+        "template": "electrical_room",
+        "defaults": {}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "defaults": {
+      "gain": 0.25,
+      "pan": 0
+    },
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [],
+    "limitations": [
+      "Original synthetic sound. Use as an illustrative cue."
+    ]
+  },
+  {
+    "id": "audio.foley.keyboard",
+    "name": "Mechanical key taps",
+    "description": "Five independently shaped key taps on a short typing rhythm.",
+    "category": "audio",
+    "subcategory": "foley",
+    "tags": [],
+    "implementations": {
+      "audio": {
+        "template": "keyboard_taps",
+        "defaults": {}
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "pan": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "defaults": {
+      "gain": 0.25,
+      "pan": 0
+    },
+    "performance": "light",
+    "license": "Original procedural VideoForge visuals or synthesized audio",
+    "events": [],
+    "limitations": [
+      "Original synthetic sound. Use as an illustrative cue."
+    ]
+  }
+]

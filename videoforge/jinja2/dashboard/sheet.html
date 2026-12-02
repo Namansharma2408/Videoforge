@@ -1,0 +1,313 @@
+{% macro queue_fields(key) %}
+  {{ csrf_input }}
+  <input type="hidden" name="video" value="{{ key }}">
+  <input type="hidden" name="q" value="{{ search }}">
+  <input type="hidden" name="page" value="{{ page.number }}">
+  <input type="hidden" name="next" value="sheet">
+  {% if playlist %}<input type="hidden" name="playlist" value="{{ playlist }}">{% endif %}
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VideoForge · Sheet editor</title>
+  <style>{% include 'dashboard/styles.css' %}</style>
+</head>
+<body class="sheet-page">
+  {% with current='sheet' %}{% include 'dashboard/navigation.html' %}{% endwith %}
+  <main class="frame wide">
+    <div class="heading">
+      <div>
+        <h1>Sheet editor</h1>
+        <p class="subtitle">Edit any cell; it saves when you leave the cell. Videos already on YouTube are updated live.
+          New uploads default to <strong>{{ default_privacy }}</strong>.</p>
+      </div>
+    </div>
+    {% if notice %}<p class="notice ok" role="status">{{ notice }}</p>{% endif %}
+    {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+
+    <div class="sheet-toolbar">
+      <form method="get" class="search">
+        <label class="sr-only" for="sheet-playlist">Playlist</label>
+        <select id="sheet-playlist" name="playlist" onchange="this.form.submit()">
+          {% for key, label in playlists %}<option value="{{ key }}"{% if key == playlist %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <label class="sr-only" for="sheet-status">YouTube status</label>
+        <select id="sheet-status" name="status" onchange="this.form.submit()">
+          {% for key, label in status_filters %}<option value="{{ key }}"{% if key == status %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <label class="sr-only" for="sheet-search">Search</label>
+        <input id="sheet-search" type="search" name="q" value="{{ search }}" maxlength="150" placeholder="Search videos">
+        <button type="submit">Filter</button>
+      </form>
+      <form method="post" action="{{ urls.bulk }}" id="bulk" class="bulk">
+        {{ csrf_input }}
+        <input type="hidden" name="q" value="{{ search }}">
+        <input type="hidden" name="playlist" value="{{ playlist }}">
+        <input type="hidden" name="status" value="{{ status }}">
+        <input type="hidden" name="page" value="{{ page.number }}">
+        <span id="selected-count">0 selected</span>
+        <select name="action" aria-label="Bulk action" required>
+          <option value="">Bulk action…</option>
+          <option value="queue-youtube">Queue on YouTube</option>
+          <option value="queue-instagram">Queue on Instagram</option>
+          {% for p in privacy_choices %}<option value="privacy-{{ p }}">Set visibility: {{ p }}</option>{% endfor %}
+        </select>
+        <button type="submit" class="primary">Apply</button>
+      </form>
+    </div>
+
+    <p class="sheet-meta">{{ page.paginator.count }} videos · page {{ page.number }} of {{ page.paginator.num_pages }}
+      · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> saves a cell, <kbd>Esc</kbd> undoes your typing.</p>
+
+    <div class="sheet-scroll">
+      <table class="sheet">
+        <thead>
+          <tr>
+            <th class="col-check"><input type="checkbox" id="select-all" aria-label="Select all rows"></th>
+            <th class="col-video">Video</th>
+            <th class="col-thumb">Thumbnail</th>
+            <th class="col-title">Title</th>
+            <th class="col-desc">YouTube description</th>
+            <th class="col-tags">Tags</th>
+            <th class="col-caption">Instagram caption</th>
+            <th class="col-privacy">Visibility</th>
+            <th class="col-platform">YouTube</th>
+            <th class="col-platform">Instagram</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for row in rows %}
+          <tr data-video="{{ row.key }}" data-live="{{ 'yes' if row.ids.youtube else '' }}">
+            <td class="col-check"><input type="checkbox" name="video" value="{{ row.key }}" form="bulk" class="row-check" aria-label="Select {{ row.name }}"></td>
+            <td class="col-video">
+              <strong title="{{ row.key }}">{{ row.name }}</strong>
+              <span class="muted">{{ row.collection }} · {{ '9:16' if row.portrait else '16:9' }}</span>
+              {% if row.live %}<span class="badge live">Live values from YouTube</span>{% endif %}
+              <span class="row-status" aria-live="polite"></span>
+            </td>
+            <td class="col-thumb">
+              <div class="thumb-cell">
+                {% if row.thumbnail %}
+                  <img class="thumb {{ 'portrait' if row.portrait else '' }}" loading="lazy" alt="Thumbnail"
+                       src="{{ urls.image }}?video={{ row.key|urlencode }}&name={{ row.thumbnail|urlencode }}&v={{ row.thumbnail_stamp }}">
+                {% else %}
+                  <div class="thumb empty-thumb {{ 'portrait' if row.portrait else '' }}">No thumbnail</div>
+                {% endif %}
+                <details class="thumb-menu">
+                  <summary>Change</summary>
+                  <div class="thumb-pop">
+                    <label class="upload-label">Upload image
+                      <input type="file" accept="image/png,image/jpeg" class="thumb-upload">
+                    </label>
+                    <p class="muted">Cropped to {{ '1080×1920' if row.portrait else '1280×720' }}. Or pick one from the folder:</p>
+                    <div class="thumb-options">
+                      {% for name in row.options %}
+                        <button type="button" class="thumb-pick" data-pick="{{ name }}" title="{{ name }}">
+                          <img loading="lazy" alt="{{ name }}" src="{{ urls.image }}?video={{ row.key|urlencode }}&name={{ name|urlencode }}">
+                          <span>{{ name }}</span>
+                        </button>
+                      {% else %}
+                        <p class="muted">No images in this folder.</p>
+                      {% endfor %}
+                    </div>
+                  </div>
+                </details>
+              </div>
+            </td>
+            <td class="col-title"><textarea class="cell" data-field="title" data-max="100" rows="3">{{ row.fields.title }}</textarea><span class="counter"></span></td>
+            <td class="col-desc"><textarea class="cell tall" data-field="description" data-max="5000" rows="3">{{ row.fields.description }}</textarea><span class="counter"></span></td>
+            <td class="col-tags"><textarea class="cell" data-field="tags" rows="3" placeholder="comma, separated">{{ row.fields.tags }}</textarea></td>
+            <td class="col-caption">
+              {% if row.ids.instagram %}
+                <textarea class="cell tall" rows="3" readonly title="Already on Instagram — captions can't be edited through the API. Edit it in the Instagram app.">{{ row.fields.caption }}</textarea>
+                <span class="muted small">Posted · edit in the Instagram app</span>
+              {% else %}
+                <textarea class="cell tall" data-field="caption" data-max="2200" rows="3">{{ row.fields.caption }}</textarea><span class="counter"></span>
+              {% endif %}
+            </td>
+            <td class="col-privacy">
+              <select class="cell privacy {{ row.fields.privacy }}" data-field="privacy" aria-label="Visibility">
+                {% for p in privacy_choices %}<option value="{{ p }}"{% if p == row.fields.privacy %} selected{% endif %}>{{ p|capitalize }}</option>{% endfor %}
+              </select>
+            </td>
+            {% for platform in platforms %}
+              {% set job = row.jobs[platform.key] %}
+              {% set remote = row.ids[platform.key] %}
+              <td class="col-platform">
+                {% if remote and platform.key == "youtube" %}
+                  <a class="state done" href="https://youtu.be/{{ remote|urlencode }}" target="_blank" rel="noopener">On YouTube ↗</a>
+                {% elif remote %}
+                  <span class="state done">On Instagram</span>
+                {% elif job and job.status in ["queued", "uploading"] %}
+                  <span class="state {{ job.status }}">{{ job.get_status_display() }}</span>
+                {% elif job and job.status == "failed" %}
+                  <span class="state failed" title="{{ job.error }}">Failed</span>
+                  <div class="cell-buttons">
+                    <form method="post" action="{{ platform.action }}" data-retry="upload">
+                      {{ queue_fields(row.key) }}
+                      <input type="hidden" name="retry_attempt" value="{{ job.attempts }}">
+                      <button type="submit" class="small-button retry-button">Retry</button>
+                    </form>
+                    <form method="post" action="{{ platform.cancel }}" data-cancel="{{ row.name }}">
+                      {{ queue_fields(row.key) }}
+                      <input type="hidden" name="attempt" value="{{ job.attempts }}">
+                      <button type="submit" class="small-button cancel-button">Cancel</button>
+                    </form>
+                  </div>
+                {% else %}
+                  <form method="post" action="{{ platform.action }}">
+                    {{ queue_fields(row.key) }}
+                    <button type="submit" class="small-button destination {{ platform.key }}">Queue</button>
+                  </form>
+                {% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% else %}
+          <tr><td colspan="10" class="empty">No videos match.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include 'dashboard/pagination.html' %}
+  </main>
+  <script>
+  (() => {
+    const csrf = document.querySelector('#bulk [name=csrfmiddlewaretoken]').value;
+    const saveUrl = "{{ urls.save }}";
+    const thumbUrl = "{{ urls.thumbnail }}";
+
+    const status = (row, text, kind) => {
+      const el = row.querySelector('.row-status');
+      el.textContent = text;
+      el.className = 'row-status ' + (kind || '');
+    };
+    const counter = (cell) => {
+      const out = cell.parentElement.querySelector('.counter');
+      if (out && cell.dataset.max) {
+        out.textContent = `${cell.value.length}/${cell.dataset.max}`;
+        out.classList.toggle('over', cell.value.length > +cell.dataset.max);
+      }
+    };
+    document.querySelectorAll('.cell[data-field]').forEach((cell) => { cell.dataset.saved = cell.value; });
+
+    async function save(cell) {
+      const row = cell.closest('tr');
+      if (cell.value === cell.dataset.saved) { cell.classList.remove('dirty'); return; }
+      if (cell.dataset.field === 'privacy' && row.dataset.live &&
+          !confirm(`Change visibility of this live YouTube video to ${cell.value}?`)) {
+        cell.value = cell.dataset.saved; return;
+      }
+      cell.classList.add('saving');
+      status(row, 'Saving…');
+      try {
+        const res = await fetch(saveUrl, {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf},
+          body: JSON.stringify({video: row.dataset.video, field: cell.dataset.field, value: cell.value}),
+        });
+        const data = await res.json();
+        cell.classList.remove('saving', 'dirty', 'error');
+        if (!data.ok) { cell.classList.add('error'); status(row, data.message, 'bad'); return; }
+        cell.dataset.saved = cell.value;
+        cell.classList.add('saved');
+        setTimeout(() => cell.classList.remove('saved'), 1500);
+        if (cell.dataset.field === 'privacy') cell.className = `cell privacy ${cell.value}`;
+        status(row, data.message, data.warning ? 'warn' : 'good');
+      } catch (err) {
+        cell.classList.remove('saving'); cell.classList.add('error');
+        status(row, 'Could not reach the dashboard: ' + err, 'bad');
+      }
+    }
+
+    document.addEventListener('input', (e) => {
+      const cell = e.target.closest('.cell[data-field]');
+      if (!cell) return;
+      cell.classList.toggle('dirty', cell.value !== cell.dataset.saved);
+      counter(cell);
+    });
+    document.addEventListener('focusin', (e) => { if (e.target.matches('.cell[data-field]')) counter(e.target); });
+    document.addEventListener('focusout', (e) => {
+      const cell = e.target.closest('textarea.cell[data-field]');
+      if (cell) {
+        const out = cell.parentElement.querySelector('.counter'); if (out) out.textContent = '';
+        save(cell);
+      }
+    });
+    document.addEventListener('change', (e) => { if (e.target.matches('select.cell[data-field]')) save(e.target); });
+    document.addEventListener('keydown', (e) => {
+      const cell = e.target.closest('textarea.cell[data-field]');
+      if (!cell) return;
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); cell.blur(); }
+      if (e.key === 'Escape') { cell.value = cell.dataset.saved; cell.classList.remove('dirty', 'error'); cell.blur(); }
+    });
+    window.addEventListener('beforeunload', (e) => {
+      if (document.querySelector('.cell.dirty, .cell.saving')) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    async function sendThumb(row, body) {
+      status(row, 'Saving thumbnail…');
+      body.append('video', row.dataset.video);
+      try {
+        const res = await fetch(thumbUrl, {method: 'POST', headers: {'X-CSRFToken': csrf}, body});
+        const data = await res.json();
+        if (!data.ok) { status(row, data.message, 'bad'); return; }
+        const cell = row.querySelector('.thumb-cell');
+        let img = cell.querySelector('img.thumb');
+        if (!img) {
+          img = document.createElement('img');
+          img.className = 'thumb' + (cell.querySelector('.portrait') ? ' portrait' : '');
+          img.alt = 'Thumbnail';
+          cell.querySelector('.empty-thumb').replaceWith(img);
+        }
+        img.src = data.src;
+        row.querySelector('.thumb-menu').open = false;
+        status(row, data.message, data.warning ? 'warn' : 'good');
+      } catch (err) { status(row, 'Could not reach the dashboard: ' + err, 'bad'); }
+    }
+    document.addEventListener('change', (e) => {
+      if (!e.target.matches('.thumb-upload') || !e.target.files[0]) return;
+      const body = new FormData(); body.append('image', e.target.files[0]);
+      sendThumb(e.target.closest('tr'), body); e.target.value = '';
+    });
+    document.addEventListener('click', (e) => {
+      const pick = e.target.closest('.thumb-pick');
+      if (!pick) return;
+      const row = pick.closest('tr');
+      if (row.dataset.live && !confirm('Replace the thumbnail on the live YouTube video too?')) return;
+      const body = new FormData(); body.append('pick', pick.dataset.pick);
+      sendThumb(row, body);
+    });
+
+    const checks = () => [...document.querySelectorAll('.row-check')];
+    const recount = () => {
+      const n = checks().filter((c) => c.checked).length;
+      document.getElementById('selected-count').textContent = `${n} selected`;
+      checks().forEach((c) => c.closest('tr').classList.toggle('selected', c.checked));
+    };
+    document.getElementById('select-all').addEventListener('change', (e) => {
+      checks().forEach((c) => { c.checked = e.target.checked; }); recount();
+    });
+    document.addEventListener('change', (e) => { if (e.target.matches('.row-check')) recount(); });
+
+    document.addEventListener('submit', (e) => {
+      const f = e.target;
+      if (f.id === 'bulk') {
+        const n = checks().filter((c) => c.checked).length;
+        const sel = f.querySelector('select[name=action]'); const action = sel.options[sel.selectedIndex].textContent;
+        if (!n) { e.preventDefault(); alert('Select some rows first.'); return; }
+        if (!confirm(`${action} for ${n} video(s)? Videos already on YouTube are changed live.`)) e.preventDefault();
+        return;
+      }
+      if (document.querySelector('.cell.dirty') && !confirm('You have unsaved cells. Continue anyway?')) {
+        e.preventDefault(); return;
+      }
+      if (f.dataset.retry && !confirm('Check the destination first. Retry only if the video did not upload.')) e.preventDefault();
+      if (f.dataset.cancel && !confirm(`Remove ${f.dataset.cancel} from this queue?`)) e.preventDefault();
+    });
+  })();
+  </script>
+</body>
+</html>

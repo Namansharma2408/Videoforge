@@ -1,0 +1,182 @@
+{% macro fields(key) %}
+  {{ csrf_input }}
+  <input type="hidden" name="video" value="{{ key }}">
+  <input type="hidden" name="q" value="{{ search }}">
+  <input type="hidden" name="page" value="{{ page.number }}">
+  {% if playlist %}<input type="hidden" name="playlist" value="{{ playlist }}">{% endif %}
+{% endmacro %}
+{% macro icon(platform) %}
+  <span class="platform-icon {{ platform }}" aria-hidden="true">
+    {% if platform == "youtube" %}<span class="play"></span>{% else %}<span class="camera"></span>{% endif %}
+  </span>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VideoForge · Upload dashboard</title>
+  <style>{% include 'dashboard/styles.css' %}</style>
+</head>
+<body>
+  {% with current='uploads' %}{% include 'dashboard/navigation.html' %}{% endwith %}
+  <main class="frame">
+    <div class="heading">
+      <div>
+        <h1>Upload dashboard</h1>
+        <p class="subtitle">Queue videos for YouTube or publish them as Instagram Reels.</p>
+      </div>
+      <form method="post" action="{{ add_url }}" enctype="multipart/form-data" class="add-form">
+        {{ csrf_input }}
+        <label class="sr-only" for="video-file">Choose an MP4</label>
+        <input id="video-file" type="file" name="video" accept=".mp4,video/mp4" required>
+        <button class="primary" type="submit">Add video</button>
+      </form>
+    </div>
+    {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+
+    <div id="live-content" data-version="{{ version }}">
+      <section aria-label="Upload queues" class="queues">
+        {% for queue in queues %}
+          <article class="queue-card{% if queue.paused %} paused{% endif %}" aria-label="{{ queue.name }} queue">
+            <div class="queue-heading">
+              {{ icon(queue.key) }}
+              <div>
+                <h2>{{ queue.name }}</h2>
+                <p>{% if queue.key == "youtube" %}Visibility · {{ privacy|capitalize }}{% else %}Publishes as a Reel{% endif %}</p>
+              </div>
+              <span class="pill{% if queue.paused %} warning{% elif queue.jobs %} active{% endif %}">
+                {% if queue.paused %}Paused{% elif queue.jobs %}Active{% else %}Idle{% endif %}
+              </span>
+            </div>
+            <div class="queue-body">
+              {% if queue.jobs %}
+                <ol class="jobs">
+                  {% for job in queue.jobs %}
+                    <li>
+                      <div class="job-line">
+                        <span>{{ job.video.rsplit('/', 1)[-1] }}</span>
+                        <span class="job-state {{ job.status }}">{{ job.get_status_display() }}</span>
+                      </div>
+                      {% if job.status == "failed" %}
+                        <p class="job-error">{{ job.error }}</p>
+                        <div class="job-buttons">
+                          <form method="post" action="{{ queue.action }}" data-retry="{{ 'verify' if job.remote_id else 'upload' }}">
+                            {{ fields(job.video) }}
+                            <input type="hidden" name="retry_attempt" value="{{ job.attempts }}">
+                            <button type="submit" class="retry-button">{{ 'Retry verification' if job.remote_id else 'Retry upload' }}</button>
+                          </form>
+                          <form method="post" action="{{ queue.cancel }}" data-cancel="{{ job.video.rsplit('/', 1)[-1] }}">
+                            {{ fields(job.video) }}
+                            <input type="hidden" name="attempt" value="{{ job.attempts }}">
+                            <button type="submit" class="cancel-button">Cancel upload</button>
+                          </form>
+                        </div>
+                      {% endif %}
+                    </li>
+                  {% endfor %}
+                </ol>
+                {% if queue.remaining %}<p class="queue-note">+{{ queue.remaining }} more waiting</p>{% endif %}
+                {% if queue.paused and queue.waiting %}
+                  <p class="queue-note">Uploads waiting here will resume after this one succeeds.</p>
+                {% endif %}
+              {% else %}
+                <p class="queue-note">Queue is empty.</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </section>
+
+      <div class="library-layout">
+      <aside class="playlist-panel" aria-labelledby="playlist-title">
+        <h2 id="playlist-title">Playlists</h2>
+        <nav aria-label="Video playlists">
+          {% for key, label, count, link in playlists %}
+            <a href="{{ link }}"{% if playlist == key %} aria-current="page"{% endif %}>
+              <span>{{ label }}</span><span>{{ count }}</span>
+            </a>
+          {% endfor %}
+        </nav>
+      </aside>
+      <section class="library" aria-labelledby="library-title">
+        <div class="library-heading">
+          <div>
+            <h2 id="library-title">{{ playlist_title }}</h2>
+            <p>{{ page.paginator.count }}{% if search %} matching{% endif %} {{ 'video' if page.paginator.count == 1 else 'videos' }}</p>
+            {% if published_playlist_url %}<a class="playlist-stats" href="{{ published_playlist_url }}">Published videos in this playlist</a>{% endif %}
+          </div>
+          <form method="get" action="{{ url }}" class="search">
+            {% if playlist %}<input type="hidden" name="playlist" value="{{ playlist }}">{% endif %}
+            <label class="sr-only" for="search">Search videos</label>
+            <input id="search" type="search" name="q" value="{{ search }}" maxlength="150" placeholder="Search videos">
+            <button type="submit">Search</button>
+          </form>
+        </div>
+        {% if videos %}
+          <ul class="video-list">
+            {% for video in videos %}
+              <li class="video-row">
+                <span class="file-icon" aria-hidden="true">▶</span>
+                <div class="file-title">
+                  <h3 title="{{ video.key }}">{{ video.title }}</h3>
+                  <p>{{ video.collection }} · MP4</p>
+                </div>
+                <div class="actions">
+                  {% for action in video.actions %}
+                    <div class="destination-cell">
+                    {% if action.state == "uploaded" and action.key == "youtube" %}
+                      <a class="destination complete" href="https://youtu.be/{{ action.remote_id|urlencode }}" target="_blank" rel="noopener">View on YouTube</a>
+                    {% elif action.state == "uploaded" and action.permalink %}
+                      <a class="destination complete" href="{{ action.permalink }}" target="_blank" rel="noopener">View on Instagram</a>
+                    {% elif action.state in ["queued", "uploading", "uploaded"] %}
+                      <button class="destination {{ action.key }}" type="button" disabled>
+                        {{ action.name }} · {{ action.job.get_status_display() if action.job else 'Uploaded' }}
+                      </button>
+                    {% else %}
+                      <form method="post" action="{{ action.action }}"{% if action.state == "failed" %} data-retry="{{ 'verify' if action.job.remote_id else 'upload' }}"{% endif %}>
+                        {{ fields(video.key) }}
+                        {% if action.state == "failed" %}
+                          <input type="hidden" name="retry_attempt" value="{{ action.job.attempts }}">
+                        {% endif %}
+                        <button class="destination {{ action.key }}{% if action.state == 'failed' %} failed{% endif %}" type="submit">
+                          {{ 'Retry' if action.state == 'failed' else 'Upload to' }} {{ action.name }}
+                        </button>
+                      </form>
+                    {% endif %}
+                    {% if action.state == "uploaded" %}
+                      <span class="view-caption{% if action.stale %} stale-data{% endif %}">
+                        {% if action.views is not none %}{{ "{:,}".format(action.views) }} views{% if action.stale %} · Stale{% endif %}
+                        {% else %}Views unavailable{% endif %}
+                      </span>
+                    {% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty">{{ 'No videos match your search.' if search else 'Add an MP4 to get started.' }}</p>
+        {% endif %}
+        {% include 'dashboard/pagination.html' %}
+      </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.addEventListener('submit', (event) => {
+      if (event.target.dataset.retry === 'upload' &&
+          !window.confirm('Check the destination first. Retry only if the video did not upload.')) {
+        event.preventDefault();
+      }
+      if (event.target.dataset.cancel &&
+          !window.confirm(`Remove ${event.target.dataset.cancel} from this queue? The next videos will start uploading. You can queue it again later.`)) {
+        event.preventDefault();
+      }
+    });
+
+  </script>
+  <script>{% include 'dashboard/live.js' %}</script>
+</body>
+</html>

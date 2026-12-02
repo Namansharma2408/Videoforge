@@ -1,0 +1,82 @@
+{
+  "_doc": "Video ideas queue. status: idea -> scripted (compose spec written) -> rendering -> done (or skipped). Manage with scripts/ideas_queue.py; render the next scripted idea with `scripts/ideas_queue.py render --next`.",
+  "series": {
+    "cs_history": {
+      "name": "History of Computer Science & AI",
+      "format": "long_16x9",
+      "renderer": "documentary",
+      "specs": "specs/documentary"
+    }
+  },
+  "ideas": [
+    {
+      "id": 24,
+      "series": "cs_history",
+      "slug": "www_proposal",
+      "status": "scripted",
+      "priority": 2,
+      "title": "How a “Vague but Exciting” Proposal Became the Web",
+      "tags": [
+        "internet",
+        "origin"
+      ],
+      "hook": "In 1989 a CERN scientist wrote a proposal. His boss wrote three words on it: vague but exciting.",
+      "beats": [
+        "0:00-0:45 Cold open: the present-day consequence / the most dramatic moment",
+        "0:45-3:00 Setup: the world and the people before it happened",
+        "3:00-7:00 The pivotal decision",
+        "7:00-14:00 The unravel / escalation",
+        "14:00-19:00 Aftermath: who won, who lost, numbers",
+        "19:00-end Lesson + bridge to today, CTA to related video"
+      ],
+      "spec": "specs/documentary/020_www_proposal.json",
+      "output": null
+    },
+    {
+      "id": 23,
+      "series": "cs_history",
+      "slug": "linux_hobby",
+      "status": "scripted",
+      "priority": 1,
+      "title": "How Linux Went From “Just a Hobby” to Global Infrastructure",
+      "tags": [
+        "open_source",
+        "origin"
+      ],
+      "hook": "A 21-year-old student posted that his operating system was 'just a hobby'. It now runs almost every server on earth.",
+      "beats": [
+        "0:00-0:45 Cold open: the present-day consequence / the most dramatic moment",
+        "0:45-3:00 Setup: the world and the people before it happened",
+        "3:00-7:00 The pivotal decision",
+        "7:00-14:00 The unravel / escalation",
+        "14:00-19:00 Aftermath: who won, who lost, numbers",
+        "19:00-end Lesson + bridge to today, CTA to related video"
+      ],
+      "spec": "specs/documentary/021_linux_hobby.json",
+      "output": null
+    },
+    {
+      "id": 25,
+      "series": "cs_history",
+      "slug": "apollo_guidance_computer",
+      "status": "scripted",
+      "priority": 2,
+      "title": "Apollo 11: The Computer Alarm That Almost Stopped the Landing",
+      "tags": [
+        "space",
+        "coding"
+      ],
+      "hook": "Seconds before landing on the Moon, the computer started throwing alarms: 1202. Here's why the landing didn't abort.",
+      "beats": [
+        "0:00-0:45 Cold open: the present-day consequence / the most dramatic moment",
+        "0:45-3:00 Setup: the world and the people before it happened",
+        "3:00-7:00 The pivotal decision",
+        "7:00-14:00 The unravel / escalation",
+        "14:00-19:00 Aftermath: who won, who lost, numbers",
+        "19:00-end Lesson + bridge to today, CTA to related video"
+      ],
+      "spec": "specs/documentary/026_apollo_guidance_computer.json",
+      "output": null
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Optional TTS-only respellings. Each value must be exactly one token.
+# Example:
+# postgres = "post-gres"

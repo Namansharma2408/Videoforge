@@ -1,0 +1,10 @@
+<header class="site-header">
+  <div class="frame masthead">
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">▶</span> VideoForge</a>
+    <nav class="site-nav" aria-label="Dashboard">
+      <a href="/"{% if current == "uploads" %} aria-current="page"{% endif %}>Uploads</a>
+      <a href="/sheet/"{% if current == "sheet" %} aria-current="page"{% endif %}>Sheet editor</a>
+      <a href="/published/"{% if current == "published" %} aria-current="page"{% endif %}>Published videos</a>
+    </nav>
+  </div>
+</header>

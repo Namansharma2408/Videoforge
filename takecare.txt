@@ -1,0 +1,25 @@
+The render failures came from two QA checks:
+
+* Chapter spacing (Q14): The `HOOK` and `CONCEPT + CODE` chapter markers were only about two seconds apart. Reel QA requires at least three seconds between chapter markers. Adding spoken words to some hooks fixed this, but in two reels it created subtitle readability failures. The final fix was to give those hooks more time through scene timing instead.
+* Subtitle readability (Q12): Some subtitle lines displayed too many characters per second. The limit is 17 characters per second, with no line longer than 42 characters. A few hooks were just over the speed limit, so their wording or narration speed needed adjustment.
+
+Two related issues appeared while fixing these:
+
+* Silence gap (Q07): Extending a hook with too much silent tail created a gap longer than the 1.5 second limit. The tail had to be shortened while keeping enough chapter spacing.
+* Render configuration: Reel 31 briefly failed Q12 after its hook was lengthened. Shortening the narration brought it within the subtitle limit.
+
+For the next generation prompt, include these checks up front:
+Keep at least 3 seconds between reel chapter markers. Keep subtitle lines to 42 characters or fewer and at or below 17 characters per second. Avoid silent gaps over 1.5 seconds. Validate each reel’s QA report before treating it as complete; if a check fails, revise the script or timing and rerender.
+The final 60-reel audit passed with durations between 30.1 and 41.7 seconds.
+
+
+
+
+
+Here are the problems I encountered while preparing and rendering the HTML and CSS reels:
+- Render duration: Some CSS reels were shorter than the intended 30–60 seconds. One was only 16.5 seconds after its demo narration had been shortened too much. I restored the explanation and added a practical exercise to short reels, then rerendered them.
+- Subtitle speed: Three CSS renders failed because some subtitle cues exceeded the 17-characters-per-second QA limit. I reworded those lines and rerendered them.
+- Chapter spacing and silence: The HTML batch exposed chapter markers too close together. Lengthening hooks fixed chapter spacing in some cases but caused subtitle-speed or long-silence failures in others. The final edits balanced narration and scene timing against all three checks.
+- Spec compatibility: All 65 CSS specs initially failed vf validate: they included an unsupported thumbnail series field, and some thumbnail code snippets exceeded the renderer’s five-line limit. I removed the unsupported field, trimmed the snippets, and regenerated the covers.
+- Narration lint checks: 27 CSS scripts failed strict validation for issues such as reading level, passive voice, long sentences, or digits written as numerals. I revised the affected narration and rechecked all specs.
+- Batch rendering: A failure in one reel could interrupt a batch, so the reel runners were set up to continue and report failures for later repair.

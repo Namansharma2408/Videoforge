@@ -1,0 +1,2073 @@
+[
+  {
+    "id": "browser.gradient_backdrop",
+    "name": "Aurora Gradient",
+    "description": "Layered atmospheric color fields for polished openers and transitions.",
+    "category": "background",
+    "subcategory": "ambient",
+    "tags": [
+      "gradient",
+      "abstract",
+      "glow"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "gradient_backdrop",
+        "defaults": {
+          "accent": "#7c3aed",
+          "secondary": "#06b6d4",
+          "base": "#0b1020",
+          "glow_x": 72,
+          "glow_y": 22
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        },
+        "base": {
+          "type": "string",
+          "format": "color"
+        },
+        "glow_x": {
+          "type": "integer"
+        },
+        "glow_y": {
+          "type": "integer"
+        }
+      }
+    },
+    "defaults": {
+      "accent": "#7c3aed",
+      "secondary": "#06b6d4",
+      "base": "#0b1020",
+      "glow_x": 72,
+      "glow_y": 22
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.ambient_grid",
+    "name": "Signal Grid",
+    "description": "Subtle technical grid with a luminous horizon curve.",
+    "category": "background",
+    "subcategory": "technical",
+    "tags": [
+      "grid",
+      "technology",
+      "texture"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "ambient_grid",
+        "defaults": {
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.particle_field",
+    "name": "Floating Particles",
+    "description": "Seeded, deterministic particle scatter for depth and atmosphere.",
+    "category": "background",
+    "subcategory": "ambient",
+    "tags": [
+      "particles",
+      "depth",
+      "ambient"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "particle_field",
+        "defaults": {
+          "count": 96,
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "count": 96,
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.headline",
+    "name": "Editorial Headline",
+    "description": "High contrast headline with optional kicker and subtitle.",
+    "category": "typography",
+    "subcategory": "titles",
+    "tags": [
+      "text",
+      "headline",
+      "editorial"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "headline",
+        "defaults": {
+          "text": "Make it\nmemorable",
+          "kicker": "THE BIG IDEA",
+          "subtitle": "A short supporting thought",
+          "font_size": 96,
+          "subtitle_size": 26,
+          "align": "left",
+          "width": 960,
+          "color": "#f8fafc",
+          "accent": "#8b5cf6"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "kicker": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "font_size": {
+          "type": "integer"
+        },
+        "subtitle_size": {
+          "type": "integer"
+        },
+        "align": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "color": {
+          "type": "string",
+          "format": "color"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "text": "Make it\nmemorable",
+      "kicker": "THE BIG IDEA",
+      "subtitle": "A short supporting thought",
+      "font_size": 96,
+      "subtitle_size": 26,
+      "align": "left",
+      "width": 960,
+      "color": "#f8fafc",
+      "accent": "#8b5cf6"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.kinetic_title",
+    "name": "Accent Title",
+    "description": "Two-tone title treatment for rhythmic, energetic scenes.",
+    "category": "typography",
+    "subcategory": "titles",
+    "tags": [
+      "text",
+      "kinetic",
+      "title"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "kinetic_title",
+        "defaults": {
+          "text": "Ideas move\npeople",
+          "font_size": 88,
+          "align": "left",
+          "width": 960,
+          "color": "#f8fafc",
+          "accent": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "font_size": {
+          "type": "integer"
+        },
+        "align": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "color": {
+          "type": "string",
+          "format": "color"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "text": "Ideas move\npeople",
+      "font_size": 88,
+      "align": "left",
+      "width": 960,
+      "color": "#f8fafc",
+      "accent": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.lower_third",
+    "name": "Speaker Lower Third",
+    "description": "Compact speaker identification badge with gradient monogram.",
+    "category": "typography",
+    "subcategory": "labels",
+    "tags": [
+      "speaker",
+      "name",
+      "label"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "lower_third",
+        "defaults": {
+          "name": "Name Surname",
+          "role": "Role \u00b7 Organization",
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "name": "Name Surname",
+      "role": "Role \u00b7 Organization",
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.quote_card",
+    "name": "Glass Quote Card",
+    "description": "Large readable quote card with attribution and soft glass surface.",
+    "category": "typography",
+    "subcategory": "cards",
+    "tags": [
+      "quote",
+      "glass",
+      "editorial"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "quote_card",
+        "defaults": {
+          "quote": "The best stories make complex ideas feel simple.",
+          "author": "A curious mind",
+          "font_size": 38,
+          "width": 780,
+          "accent": "#8b5cf6",
+          "color": "#f8fafc"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quote": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "font_size": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "color": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "quote": "The best stories make complex ideas feel simple.",
+      "author": "A curious mind",
+      "font_size": 38,
+      "width": 780,
+      "accent": "#8b5cf6",
+      "color": "#f8fafc"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.code_panel",
+    "name": "Code Window",
+    "description": "Framed code sample with syntax-colored emphasis and filename.",
+    "category": "typography",
+    "subcategory": "technical",
+    "tags": [
+      "code",
+      "developer",
+      "window"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "code_panel",
+        "defaults": {
+          "code": "const idea = simplify(complexity);\n\nconsole.log(\"Make it clear.\");",
+          "filename": "example.js",
+          "font_size": 22,
+          "width": 760,
+          "accent": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "font_size": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "code": "const idea = simplify(complexity);\n\nconsole.log(\"Make it clear.\");",
+      "filename": "example.js",
+      "font_size": 22,
+      "width": 760,
+      "accent": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.bar_chart",
+    "name": "Bar Chart",
+    "description": "Labeled categorical comparison with value labels and varied palette.",
+    "category": "data",
+    "subcategory": "charts",
+    "tags": [
+      "chart",
+      "bar",
+      "comparison"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "bar_chart",
+        "defaults": {
+          "title": "A clear comparison",
+          "values": [
+            42,
+            67,
+            54,
+            88,
+            72
+          ],
+          "labels": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5"
+          ],
+          "color": "#f8fafc"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "color": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "title": "A clear comparison",
+      "values": [
+        42,
+        67,
+        54,
+        88,
+        72
+      ],
+      "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ],
+      "color": "#f8fafc"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.line_chart",
+    "name": "Trend Line",
+    "description": "Clean trend plot with area fill and highlighted observations.",
+    "category": "data",
+    "subcategory": "charts",
+    "tags": [
+      "chart",
+      "line",
+      "trend"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "line_chart",
+        "defaults": {
+          "title": "Growth over time",
+          "values": [
+            20,
+            30,
+            28,
+            52,
+            44,
+            76,
+            68
+          ],
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee",
+          "color": "#f8fafc"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        },
+        "color": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "title": "Growth over time",
+      "values": [
+        20,
+        30,
+        28,
+        52,
+        44,
+        76,
+        68
+      ],
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee",
+      "color": "#f8fafc"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.donut_chart",
+    "name": "Donut Breakdown",
+    "description": "Circular share chart with center label and percentage-accurate segments.",
+    "category": "data",
+    "subcategory": "charts",
+    "tags": [
+      "chart",
+      "donut",
+      "share"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "donut_chart",
+        "defaults": {
+          "values": [
+            48,
+            27,
+            15,
+            10
+          ],
+          "center": "TOTAL",
+          "total": "",
+          "accent": "#8b5cf6",
+          "color": "#f8fafc"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "center": {
+          "type": "string"
+        },
+        "total": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "color": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "values": [
+        48,
+        27,
+        15,
+        10
+      ],
+      "center": "TOTAL",
+      "total": "",
+      "accent": "#8b5cf6",
+      "color": "#f8fafc"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.flow_diagram",
+    "name": "Three Step Flow",
+    "description": "Three-stage process diagram with directional connector.",
+    "category": "data",
+    "subcategory": "diagrams",
+    "tags": [
+      "flow",
+      "process",
+      "diagram"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "flow_diagram",
+        "defaults": {
+          "nodes": [
+            "Input",
+            "Transform",
+            "Output"
+          ],
+          "middle": "Process",
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee",
+          "color": "#f8fafc"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "middle": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        },
+        "color": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "nodes": [
+        "Input",
+        "Transform",
+        "Output"
+      ],
+      "middle": "Process",
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee",
+      "color": "#f8fafc"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.device_frame",
+    "name": "Phone Mockup",
+    "description": "Original CSS smartphone mockup for product and interface showcases.",
+    "category": "product",
+    "subcategory": "mockups",
+    "tags": [
+      "phone",
+      "device",
+      "mockup"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "device_frame",
+        "defaults": {
+          "screen_text": "Your next\nbig idea",
+          "caption": "A native component preview",
+          "button": "Get started",
+          "accent": "#7c3aed"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "screen_text": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "button": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "screen_text": "Your next\nbig idea",
+      "caption": "A native component preview",
+      "button": "Get started",
+      "accent": "#7c3aed"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.waveform",
+    "name": "Audio Waveform",
+    "description": "Seeded waveform visualization with optional timed audio cue events.",
+    "category": "audio",
+    "subcategory": "visualizers",
+    "tags": [
+      "waveform",
+      "audio",
+      "cue"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "waveform",
+        "defaults": {
+          "bars": 42,
+          "label": "AUDIO PREVIEW",
+          "cues": [
+            {
+              "name": "beat",
+              "frame": 18
+            },
+            {
+              "name": "accent",
+              "frame": 50,
+              "duration_frames": 12
+            }
+          ]
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bars": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        },
+        "cues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "defaults": {
+      "bars": 42,
+      "label": "AUDIO PREVIEW",
+      "cues": [
+        {
+          "name": "beat",
+          "frame": 18
+        },
+        {
+          "name": "accent",
+          "frame": 50,
+          "duration_frames": 12
+        }
+      ]
+    },
+    "events": [
+      "audio_cue"
+    ],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.progress_meter",
+    "name": "Progress Meter",
+    "description": "Compact gradient progress indicator with label and percentage.",
+    "category": "data",
+    "subcategory": "indicators",
+    "tags": [
+      "progress",
+      "meter",
+      "status"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "progress_meter",
+        "defaults": {
+          "label": "Project progress",
+          "value": 72,
+          "width": 700,
+          "thickness": 14,
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "thickness": {
+          "type": "integer"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "label": "Project progress",
+      "value": 72,
+      "width": 700,
+      "thickness": 14,
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Lightweight inline HTML/SVG; deterministic and self-contained.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Browser text metrics vary slightly by installed system font."
+    ]
+  },
+  {
+    "id": "browser.pendulum",
+    "name": "Damped Pendulum",
+    "description": "Deterministic damped harmonic oscillator visualized as a swinging pendulum.",
+    "category": "science",
+    "subcategory": "physics",
+    "tags": [
+      "physics",
+      "oscillator",
+      "motion"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "pendulum",
+        "defaults": {
+          "period_seconds": 2.4,
+          "damping": 0.08,
+          "angle_degrees": 28,
+          "label": "SIMPLE PENDULUM",
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee",
+          "color": "#f8fafc"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "period_seconds": {
+          "type": "number"
+        },
+        "damping": {
+          "type": "number"
+        },
+        "angle_degrees": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        },
+        "color": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "period_seconds": 2.4,
+      "damping": 0.08,
+      "angle_degrees": 28,
+      "label": "SIMPLE PENDULUM",
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee",
+      "color": "#f8fafc"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Inline SVG; deterministic frame-based motion with no external assets.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Motion is a stylized 2D visualization, not a physical simulation of a particular manufactured object."
+    ]
+  },
+  {
+    "id": "browser.robot_mascot",
+    "name": "Friendly Robot",
+    "description": "Original geometric robot character with deterministic idle bob animation.",
+    "category": "characters",
+    "subcategory": "mascots",
+    "tags": [
+      "robot",
+      "character",
+      "mascot"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "robot_mascot",
+        "defaults": {
+          "caption": "HELLO, WORLD",
+          "bob_pixels": 8,
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee",
+          "color": "#f8fafc"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "bob_pixels": {
+          "type": "integer"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        },
+        "color": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "caption": "HELLO, WORLD",
+      "bob_pixels": 8,
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee",
+      "color": "#f8fafc"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Inline SVG; deterministic frame-based motion with no external assets.",
+    "license": "Original VideoForge implementation; no third-party assets.",
+    "limitations": [
+      "Motion is a stylized 2D visualization, not a physical simulation of a particular manufactured object."
+    ]
+  },
+  {
+    "id": "browser.probability_curve",
+    "name": "Probability Curve",
+    "description": "D3-rendered probability density curve with mean marker and configurable confidence band.",
+    "category": "data",
+    "subcategory": "statistics",
+    "tags": [
+      "probability",
+      "distribution",
+      "statistics"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "probability_curve",
+        "defaults": {
+          "title": "A distribution to understand",
+          "subtitle": "Normal distribution \u00b7 shaded confidence interval",
+          "mean": 0,
+          "standard_deviation": 1,
+          "confidence_sd": 1.96,
+          "axis_label": "Observed value",
+          "width": 780,
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "mean": {
+          "type": "integer"
+        },
+        "standard_deviation": {
+          "type": "integer"
+        },
+        "confidence_sd": {
+          "type": "number"
+        },
+        "axis_label": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "title": "A distribution to understand",
+      "subtitle": "Normal distribution \u00b7 shaded confidence interval",
+      "mean": 0,
+      "standard_deviation": 1,
+      "confidence_sd": 1.96,
+      "axis_label": "Observed value",
+      "width": 780,
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [
+      "d3@7.9.0"
+    ],
+    "performance": "Local vendored renderer; generated pages are self-contained and use deterministic frame-based motion.",
+    "license": "Original VideoForge component; d3 bundle license and required notice are included in engine/components/browser/vendor/; ISC.",
+    "limitations": [
+      "Text uses installed system fonts."
+    ]
+  },
+  {
+    "id": "browser.embedding_cloud",
+    "name": "3D Embedding Cloud",
+    "description": "Seeded latent-space point cloud built from instanced Three.js point geometry and spatial rings.",
+    "category": "science",
+    "subcategory": "3d",
+    "tags": [
+      "embedding",
+      "point-cloud",
+      "3d"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "embedding_cloud",
+        "defaults": {
+          "title": "LATENT SPACE",
+          "badge": "VECTOR EMBEDDINGS",
+          "point_count": 360,
+          "spin": 0.16,
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "badge": {
+          "type": "string"
+        },
+        "point_count": {
+          "type": "integer"
+        },
+        "spin": {
+          "type": "number"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "title": "LATENT SPACE",
+      "badge": "VECTOR EMBEDDINGS",
+      "point_count": 360,
+      "spin": 0.16,
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [
+      "three@0.187.0"
+    ],
+    "performance": "Local vendored renderer; generated pages are self-contained and use deterministic frame-based motion.",
+    "license": "Original VideoForge component; three bundle license and required notice are included in engine/components/browser/vendor/; MIT.",
+    "limitations": [
+      "3D previews require browser WebGL support; page rendering preserves the alpha channel."
+    ]
+  },
+  {
+    "id": "browser.orbital_lab",
+    "name": "Orbital Lab",
+    "description": "Procedural 3D orbital instrument with metallic core, nested orbital rings and satellites.",
+    "category": "science",
+    "subcategory": "3d",
+    "tags": [
+      "orbital",
+      "physics",
+      "3d"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "orbital_lab",
+        "defaults": {
+          "title": "ORBITAL LAB",
+          "badge": "SYSTEMS IN MOTION",
+          "spin": 0.16,
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "badge": {
+          "type": "string"
+        },
+        "spin": {
+          "type": "number"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "title": "ORBITAL LAB",
+      "badge": "SYSTEMS IN MOTION",
+      "spin": 0.16,
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [
+      "three@0.187.0"
+    ],
+    "performance": "Local vendored renderer; generated pages are self-contained and use deterministic frame-based motion.",
+    "license": "Original VideoForge component; three bundle license and required notice are included in engine/components/browser/vendor/; MIT.",
+    "limitations": [
+      "3D previews require browser WebGL support; page rendering preserves the alpha channel."
+    ]
+  },
+  {
+    "id": "browser.globe_network",
+    "name": "Global Network Globe",
+    "description": "Procedural 3D globe with a luminous node lattice and cross-sphere connections.",
+    "category": "science",
+    "subcategory": "3d",
+    "tags": [
+      "globe",
+      "network",
+      "3d"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "globe_network",
+        "defaults": {
+          "title": "GLOBAL NETWORK",
+          "badge": "CONNECTED WORLD",
+          "spin": 0.12,
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "badge": {
+          "type": "string"
+        },
+        "spin": {
+          "type": "number"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "title": "GLOBAL NETWORK",
+      "badge": "CONNECTED WORLD",
+      "spin": 0.12,
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [
+      "three@0.187.0"
+    ],
+    "performance": "Local vendored renderer; generated pages are self-contained and use deterministic frame-based motion.",
+    "license": "Original VideoForge component; three bundle license and required notice are included in engine/components/browser/vendor/; MIT.",
+    "limitations": [
+      "3D previews require browser WebGL support; page rendering preserves the alpha channel."
+    ]
+  },
+  {
+    "id": "browser.transformer_layers",
+    "name": "Transformer Layers",
+    "description": "Frame-driven visualization of token flow through transformer attention blocks.",
+    "category": "ai",
+    "subcategory": "architecture",
+    "tags": [
+      "transformer",
+      "attention",
+      "tokens"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "transformer_layers",
+        "defaults": {
+          "title": "Transformer \u00b7 token flow",
+          "tokens": [
+            "The",
+            "model",
+            "learns",
+            "patterns"
+          ],
+          "layers": 4,
+          "layer_names": [
+            "EMBED",
+            "ATTN 01",
+            "ATTN 02",
+            "MLP"
+          ],
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee",
+          "color": "#f8fafc"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "layers": {
+          "type": "integer"
+        },
+        "layer_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        },
+        "color": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "title": "Transformer \u00b7 token flow",
+      "tokens": [
+        "The",
+        "model",
+        "learns",
+        "patterns"
+      ],
+      "layers": 4,
+      "layer_names": [
+        "EMBED",
+        "ATTN 01",
+        "ATTN 02",
+        "MLP"
+      ],
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee",
+      "color": "#f8fafc"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Inline frame-driven SVG/HTML; deterministic and self-contained.",
+    "license": "Original VideoForge SVG component; no external assets.",
+    "limitations": [
+      "Rendered at the scene frame rate; visual text metrics depend on system fonts."
+    ]
+  },
+  {
+    "id": "browser.token_sampler",
+    "name": "Token Sampler",
+    "description": "D3 probability bars and deterministic seeded categorical draws using normalized user probabilities.",
+    "category": "ai",
+    "subcategory": "sampling",
+    "tags": [
+      "token",
+      "sampling",
+      "probability"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "token_sampler",
+        "defaults": {
+          "title": "Next token distribution",
+          "subtitle": "Categorical sampling \u00b7 seeded output",
+          "tokens": [
+            "clear",
+            "concise",
+            "helpful",
+            "curious",
+            "precise",
+            "warm"
+          ],
+          "probabilities": [
+            0.08,
+            0.12,
+            0.34,
+            0.16,
+            0.21,
+            0.09
+          ],
+          "sample_every_frames": 12,
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "tokens": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "probabilities": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "sample_every_frames": {
+          "type": "integer"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "title": "Next token distribution",
+      "subtitle": "Categorical sampling \u00b7 seeded output",
+      "tokens": [
+        "clear",
+        "concise",
+        "helpful",
+        "curious",
+        "precise",
+        "warm"
+      ],
+      "probabilities": [
+        0.08,
+        0.12,
+        0.34,
+        0.16,
+        0.21,
+        0.09
+      ],
+      "sample_every_frames": 12,
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [
+      "d3@7.9.0"
+    ],
+    "performance": "Inline frame-driven SVG/HTML; deterministic and self-contained.",
+    "license": "Original VideoForge component; D3 7.9.0 (ISC) license included in vendor bundle.",
+    "limitations": [
+      "Rendered at the scene frame rate; visual text metrics depend on system fonts."
+    ]
+  },
+  {
+    "id": "browser.neural_network",
+    "name": "Neural Network",
+    "description": "Small deterministic sigmoid MLP with numerically calculated hidden and output activations plus staged signal propagation.",
+    "category": "ai",
+    "subcategory": "architecture",
+    "tags": [
+      "neural-network",
+      "mlp",
+      "activations"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "neural_network",
+        "defaults": {
+          "title": "A tiny neural network",
+          "subtitle": "3 \u2192 4 \u2192 2 \u00b7 sigmoid forward pass",
+          "inputs": [
+            0.25,
+            0.8,
+            0.45
+          ],
+          "hidden_weights": [
+            [
+              0.8,
+              -0.3,
+              0.5
+            ],
+            [
+              -0.4,
+              0.9,
+              0.2
+            ],
+            [
+              0.3,
+              0.4,
+              -0.8
+            ],
+            [
+              0.6,
+              0.1,
+              0.7
+            ]
+          ],
+          "hidden_bias": [
+            0.1,
+            -0.15,
+            0.05,
+            0.0
+          ],
+          "output_weights": [
+            [
+              0.7,
+              -0.5,
+              0.4,
+              0.3
+            ],
+            [
+              -0.2,
+              0.6,
+              0.8,
+              -0.4
+            ]
+          ],
+          "output_bias": [
+            0.05,
+            -0.1
+          ],
+          "accent": "#8b5cf6",
+          "secondary": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "hidden_weights": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "hidden_bias": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "output_weights": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "output_bias": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "title": "A tiny neural network",
+      "subtitle": "3 \u2192 4 \u2192 2 \u00b7 sigmoid forward pass",
+      "inputs": [
+        0.25,
+        0.8,
+        0.45
+      ],
+      "hidden_weights": [
+        [
+          0.8,
+          -0.3,
+          0.5
+        ],
+        [
+          -0.4,
+          0.9,
+          0.2
+        ],
+        [
+          0.3,
+          0.4,
+          -0.8
+        ],
+        [
+          0.6,
+          0.1,
+          0.7
+        ]
+      ],
+      "hidden_bias": [
+        0.1,
+        -0.15,
+        0.05,
+        0.0
+      ],
+      "output_weights": [
+        [
+          0.7,
+          -0.5,
+          0.4,
+          0.3
+        ],
+        [
+          -0.2,
+          0.6,
+          0.8,
+          -0.4
+        ]
+      ],
+      "output_bias": [
+        0.05,
+        -0.1
+      ],
+      "accent": "#8b5cf6",
+      "secondary": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Inline frame-driven SVG/HTML; deterministic and self-contained.",
+    "license": "Original VideoForge SVG component; no external assets.",
+    "limitations": [
+      "Rendered at the scene frame rate; visual text metrics depend on system fonts."
+    ]
+  },
+  {
+    "id": "browser.wipe_transition",
+    "name": "Color Wipe Transition",
+    "description": "Frame-driven directional color matte sweep for cuts and scene handoffs.",
+    "category": "effects",
+    "subcategory": "transitions",
+    "tags": [
+      "wipe",
+      "transition",
+      "matte"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "wipe_transition",
+        "defaults": {
+          "direction": "left",
+          "color": "#f8fafc",
+          "accent": "#22d3ee",
+          "opacity": 0.82,
+          "easing": "smooth"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "up",
+            "down"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "format": "color"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "opacity": {
+          "type": "number"
+        },
+        "easing": {
+          "type": "string",
+          "enum": [
+            "smooth",
+            "linear"
+          ]
+        }
+      }
+    },
+    "defaults": {
+      "direction": "left",
+      "color": "#f8fafc",
+      "accent": "#22d3ee",
+      "opacity": 0.82,
+      "easing": "smooth"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Inline frame-driven SVG/HTML; deterministic and self-contained.",
+    "license": "Original VideoForge component; no external assets.",
+    "limitations": [
+      "Rendered at the scene frame rate; visual text metrics depend on system fonts."
+    ]
+  },
+  {
+    "id": "browser.light_leak",
+    "name": "Prismatic Light Leak",
+    "description": "Animated radial light spill with a pulse envelope for filmic transitions and accents.",
+    "category": "effects",
+    "subcategory": "transitions",
+    "tags": [
+      "light-leak",
+      "film",
+      "overlay"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "light_leak",
+        "defaults": {
+          "intensity": 0.65,
+          "accent": "#fb7185",
+          "secondary": "#fbbf24"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "intensity": {
+          "type": "number"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "intensity": 0.65,
+      "accent": "#fb7185",
+      "secondary": "#fbbf24"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Inline frame-driven SVG/HTML; deterministic and self-contained.",
+    "license": "Original VideoForge component; no external assets.",
+    "limitations": [
+      "Rendered at the scene frame rate; visual text metrics depend on system fonts."
+    ]
+  },
+  {
+    "id": "browser.rgb_glitch",
+    "name": "RGB Glitch Burst",
+    "description": "Seeded frame-based scanline displacement and chromatic glitch bands.",
+    "category": "effects",
+    "subcategory": "transitions",
+    "tags": [
+      "glitch",
+      "rgb",
+      "distortion"
+    ],
+    "version": "1.0.0",
+    "implementations": {
+      "browser": {
+        "template": "rgb_glitch",
+        "defaults": {
+          "bands": 12,
+          "burst_interval_frames": 24,
+          "strength": 0.8,
+          "accent": "#fb7185",
+          "secondary": "#22d3ee"
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bands": {
+          "type": "integer"
+        },
+        "burst_interval_frames": {
+          "type": "integer"
+        },
+        "strength": {
+          "type": "number"
+        },
+        "accent": {
+          "type": "string",
+          "format": "color"
+        },
+        "secondary": {
+          "type": "string",
+          "format": "color"
+        }
+      }
+    },
+    "defaults": {
+      "bands": 12,
+      "burst_interval_frames": 24,
+      "strength": 0.8,
+      "accent": "#fb7185",
+      "secondary": "#22d3ee"
+    },
+    "events": [],
+    "attachments": [],
+    "assets": [],
+    "dependencies": [],
+    "performance": "Inline frame-driven SVG/HTML; deterministic and self-contained.",
+    "license": "Original VideoForge SVG component; no external assets.",
+    "limitations": [
+      "Rendered at the scene frame rate; visual text metrics depend on system fonts."
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "fiber_link",
+    "name": "Fiber optic link cross-section",
+    "description": "Cutaway of a rugged optical trunk with individually visible color-coded fibers and glowing signal cores.",
+    "category": "infrastructure",
+    "label": "ILLUSTRATIVE FIBER LINK · NOT TO SCALE",
+    "parameters": {
+      "camera_move": {"type": "string", "enum": ["model_default", "orbit", "push", "locked"], "default": "model_default"},
+      "lighting_theme": {"type": "string", "enum": ["cool_amber", "neutral", "black_red"], "default": "cool_amber"},
+      "exposure": {"type": "number", "min": -2.0, "max": 2.0, "default": 0.0},
+      "fiber_count": {"type": "integer", "min": 3, "max": 12, "default": 8},
+      "cable_length": {"type": "number", "min": 3.0, "max": 7.0, "default": 5.2}
+    },
+    "reconstruction": true,
+    "limitations": ["Generic fiber cable cross-section; not a particular cable specification or real network route."]
+  },
+  {
+    "id": "phone_device",
+    "name": "Generic mobile device",
+    "description": "A carefully proportioned unbranded phone with a luminous schematic interface and separate glass, frame, and camera details.",
+    "category": "hardware",
+    "label": "GENERIC DEVICE RECONSTRUCTION",
+    "parameters": {
+      "camera_move": {"type": "string", "enum": ["model_default", "orbit", "push", "locked"], "default": "model_default"},
+      "lighting_theme": {"type": "string", "enum": ["cool_amber", "neutral", "black_red"], "default": "cool_amber"},
+      "exposure": {"type": "number", "min": -2.0, "max": 2.0, "default": 0.0},
+      "screen_glow": {"type": "number", "min": 0.2, "max": 2.5, "default": 1.2},
+      "bezel": {"type": "number", "min": 0.025, "max": 0.11, "default": 0.055}
+    },
+    "reconstruction": true,
+    "limitations": ["Unbranded illustrative device; proportions do not claim a specific model."]
+  },
+  {
+    "id": "laptop_workstation",
+    "name": "Generic laptop workstation",
+    "description": "Open notebook computer with readable key field, trackpad, layered display assembly, and abstract schematic screen.",
+    "category": "hardware",
+    "label": "GENERIC WORKSTATION RECONSTRUCTION",
+    "parameters": {
+      "camera_move": {"type": "string", "enum": ["model_default", "orbit", "push", "locked"], "default": "model_default"},
+      "lighting_theme": {"type": "string", "enum": ["cool_amber", "neutral", "black_red"], "default": "cool_amber"},
+      "exposure": {"type": "number", "min": -2.0, "max": 2.0, "default": 0.0},
+      "screen_tilt": {"type": "number", "min": 85, "max": 112, "default": 98},
+      "key_rows": {"type": "integer", "min": 3, "max": 6, "default": 5}
+    },
+    "reconstruction": true,
+    "limitations": ["Illustrative generic laptop; no dimensions or internal design attributed to a manufacturer."]
+  },
+  {
+    "id": "operator_console",
+    "name": "Operator and control console",
+    "description": "Stylized non-identifiable operator silhouette at a workstation with layered monitor panels and a clear human-scale read.",
+    "category": "infrastructure",
+    "label": "ILLUSTRATIVE SCENE RECONSTRUCTION",
+    "parameters": {
+      "camera_move": {"type": "string", "enum": ["model_default", "orbit", "push", "locked"], "default": "locked"},
+      "lighting_theme": {"type": "string", "enum": ["cool_amber", "neutral", "black_red"], "default": "cool_amber"},
+      "exposure": {"type": "number", "min": -2.0, "max": 2.0, "default": 0.0},
+      "monitor_count": {"type": "integer", "min": 2, "max": 5, "default": 3},
+      "console_width": {"type": "number", "min": 3.0, "max": 6.0, "default": 4.4}
+    },
+    "reconstruction": true,
+    "limitations": ["The person is an anonymous mannequin-like silhouette, not a depicted real individual or documented control room."]
+  },
+  {
+    "id": "server_rack",
+    "name": "Server rack and airflow",
+    "description": "A generic rack with repeated server trays, front perforation, network indicators, and restrained airflow ribbons.",
+    "category": "infrastructure",
+    "label": "ILLUSTRATIVE SERVER RACK · NOT TO SCALE",
+    "parameters": {
+      "camera_move": {"type": "string", "enum": ["model_default", "orbit", "push", "locked"], "default": "model_default"},
+      "lighting_theme": {"type": "string", "enum": ["cool_amber", "neutral", "black_red"], "default": "cool_amber"},
+      "exposure": {"type": "number", "min": -2.0, "max": 2.0, "default": 0.0},
+      "server_count": {"type": "integer", "min": 3, "max": 10, "default": 7},
+      "airflow_strength": {"type": "number", "min": 0.2, "max": 1.6, "default": 0.8}
+    },
+    "reconstruction": true,
+    "limitations": ["Generic rack layout; does not represent a specific facility, server, or measured airflow profile."]
+  }
+]

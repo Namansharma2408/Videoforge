@@ -1,0 +1,214 @@
+<title>Channel Analytics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a newspaper graphics desk reading a channel's numbers
+   IDEA the morning stats sheet a producer pins up: finding first, then the evidence
+   PICTURE median views per video by upload day, YouTube vs Instagram, with the upload load beneath
+   COLOUR white / plum-black ground, ink, YouTube blue, Instagram orange, muted grid
+   TYPE Inter Tight 300 for big figures and titles + Inter for text
+   LAYOUT finding + figures across the top, the day chart full width, then paired-bar sections in two columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17111c);--panel:light-dark(#f6f4f8,#211829);--ink:light-dark(#191919,#f3eef6);--muted:light-dark(#5f5a66,#a99fb3);--rule:light-dark(#e4e0e9,#352a40);--yt:light-dark(#257de0,#3d8fe8);--ig:light-dark(#f47230,#e76624)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:300 clamp(30px,4.2vw,48px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px;max-width:24ch}
+h2{font:600 22px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.kpi{background:var(--bg);padding:12px 14px}
+.kpi b{display:block;font:300 clamp(26px,3vw,34px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.kpi span{color:var(--muted);font-size:13px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:8px 0 0}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fig{position:relative;height:340px}
+.fig.small{height:120px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;border-radius:6px;line-height:1.4;white-space:nowrap;transform:translate(-50%,-110%)}
+.findings{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.findings li{background:var(--panel);border-radius:8px;padding:14px 16px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(8em,13em) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.row .lab b{font-weight:500;display:block;overflow-wrap:anywhere}
+.row .lab span{color:var(--muted);font-size:13px}
+.bars{display:grid;gap:3px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 3.6em;gap:8px;align-items:center}
+.bar div{height:12px;border-radius:0 4px 4px 0;min-width:2px}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tabs button{font:500 14px Inter,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:inherit}
+.empty{background:var(--panel);border-radius:8px;padding:18px;color:var(--muted)}
+.foot{color:var(--muted);font-size:13px}
+@media(max-width:860px){.top,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.fig{height:280px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<section class="band"><div class="wrap top">
+  <div>
+    <h1 id="headline">Channel analytics</h1>
+    <p class="sub" id="asof"></p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Views per video, by the day it was posted</h2>
+  <p class="sub">Median views of the videos posted each day. Days marked “fresh” are younger than <span id="md"></span> days and still climbing.</p>
+  <div class="fig" id="daily"></div>
+  <div class="key"><span><i style="background:var(--yt)"></i>YouTube</span><span><i style="background:var(--ig)"></i>Instagram</span></div>
+  <h2 style="margin-top:22px;font-size:17px">Uploads that day</h2>
+  <div class="fig small" id="uploads"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What the numbers say</h2>
+  <p class="sub">Computed from the data on every run.</p>
+  <ul class="findings" id="findings"></ul>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div><h2>Posting fewer per day wins</h2><p class="sub">Median views per Short / Reel, grouped by how many went up that day.</p><div class="rows" id="batch"></div></div>
+  <div><h2>Title patterns</h2><p class="sub">Median views per Short / Reel, with vs without.</p><div class="rows" id="titles"></div>
+    <h2 style="margin-top:28px">Duplicate uploads on YouTube</h2><p class="sub">Median views when the same video was posted again.</p><div class="rows" id="dups"></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>What is working, by tag</h2>
+  <p class="sub">Median views per video for each tag value, videos at least <span class="md"></span> days old. n = videos.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Group by"></div>
+  <div class="rows" id="groups"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div><h2>Where it is going</h2><p class="sub">Total views at each stats sync.</p><div id="growth"></div></div>
+  <div><h2>Views gained since the last sync</h2><p class="sub" id="gainsub">By series.</p><div class="rows" id="gains"></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div><h2>Top YouTube</h2><div class="scroll"><table id="topyt"></table></div></div>
+  <div><h2>Top Instagram</h2><div class="scroll"><table id="topig"></table></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><p class="foot" id="foot"></p></div></section>
+
+<script>
+{
+const R = /*__DATA__*/null;
+const P = ["youtube","instagram"], C = {youtube:"var(--yt)",instagram:"var(--ig)"}, NAME = {youtube:"YouTube",instagram:"Instagram"};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number(n).toLocaleString("en", {maximumFractionDigits: 1});
+const $ = id => document.getElementById(id);
+
+const [head, ...rest] = (R.findings[0] || "Channel analytics").split("; ");
+$("headline").textContent = head;
+$("asof").textContent = (rest.length ? rest.join("; ").replace(/^./, c => c.toUpperCase()) + " " : "") + `Stats as of ${R.as_of.slice(0,16).replace("T"," ")} UTC · ${R.counts.videos} published videos, all tagged · ${R.counts.snapshots} stats snapshot${R.counts.snapshots==1?"":"s"}`;
+$("md").textContent = R.mature_days; document.querySelectorAll(".md").forEach(e => e.textContent = R.mature_days);
+const k = R.kpis;
+$("kpis").innerHTML = [
+  [fmt(k.instagram.total), "Instagram views"], [fmt(k.youtube.total), "YouTube views"],
+  [fmt(k.instagram.median_mature), "median views per Reel"], [fmt(k.youtube.median_mature), "median views per Short"],
+  [fmt(k.instagram.hits + k.youtube.hits), `videos with ${R.hit}+ views`], [fmt(R.counts.videos), "uploads tracked"],
+].map(([b,s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+$("findings").innerHTML = R.findings.slice(1).map(f => `<li>${esc(f)}</li>`).join("");
+
+function pairRows(el, rows, label, value, max) {
+  max = max || Math.max(1, ...rows.flatMap(r => P.map(p => value(r,p) || 0)));
+  el.innerHTML = rows.map(r => `<div class="row"><div class="lab">${label(r)}</div><div class="bars">${P.map(p =>
+    `<div class="bar" title="${NAME[p]}"><div style="width:${Math.max(0.4,(value(r,p)||0)/max*100)}%;background:${C[p]}"></div><em>${value(r,p)==null?"–":fmt(value(r,p))}</em></div>`).join("")}</div></div>`).join("");
+}
+const nLab = r => `<b>${esc(r.key.replaceAll("_"," "))}</b><span>n ${r.youtube.n} YT · ${r.instagram.n} IG</span>`;
+pairRows($("batch"), R.batch, nLab, (r,p) => r[p].median);
+const tRows = R.titles.flatMap(t => ["yes","no"].map(a => ({key:`${t.key}: ${a}`, youtube:t[`${a}_youtube`], instagram:t[`${a}_instagram`]})));
+pairRows($("titles"), tRows, nLab, (r,p) => r[p].median);
+$("dups").innerHTML = R.duplicates.map(d => `<div class="row"><div class="lab"><b>${esc(d.key)}</b><span>n ${d.n}</span></div><div class="bars"><div class="bar"><div style="width:${d.median/Math.max(...R.duplicates.map(x=>x.median),1)*100}%;background:var(--yt)"></div><em>${fmt(d.median)}</em></div></div></div>`).join("");
+
+const fields = Object.keys(R.groups); let field = "series";
+try { field = localStorage.getItem("vf-field") || field; } catch (e) {}
+if (!fields.includes(field)) field = "series";
+function drawGroups() {
+  $("tabs").innerHTML = fields.map(f => `<button aria-pressed="${f==field}" data-f="${f}">${f}</button>`).join("");
+  pairRows($("groups"), R.groups[field], nLab, (r,p) => r[p].n ? r[p].median : null);
+}
+$("tabs").addEventListener("click", e => { const f = e.target.dataset.f; if (!f) return; field = f; try { localStorage.setItem("vf-field", f); } catch (x) {} drawGroups(); });
+drawGroups();
+
+const gr = R.growth;
+const byP = P.map(p => gr.filter(g => g.platform == p));
+if (byP.every(s => s.length < 2)) {
+  $("growth").innerHTML = `<div class="empty">One snapshot so far (${gr.map(g => `${NAME[g.platform]} ${fmt(g.views)}`).join(", ")} views). Each daily stats sync adds a point, and this turns into a growth line.</div>`;
+} else {
+  $("growth").innerHTML = `<div class="scroll"><table><tr><th>Sync</th>${P.map(p=>`<th class="n">${NAME[p]}</th>`).join("")}</tr>${
+    [...new Set(gr.map(g => g.at.slice(0,10)))].map(d => `<tr><td>${esc(d)}</td>${P.map(p => { const g = gr.filter(x => x.platform==p && x.at.startsWith(d)).pop(); return `<td class="n">${g?fmt(g.views):"–"}</td>`; }).join("")}</tr>`).join("")}</table></div>`;
+}
+const G = R.gains;
+if (!G.youtube && !G.instagram) { $("gains").innerHTML = `<div class="empty">Needs two stats syncs. Run <code>vf analytics sync</code> tomorrow and the views each series gained appear here.</div>`; }
+else {
+  const keys = [...new Set(P.flatMap(p => (G[p]?.series || []).map(s => s.key)))];
+  const val = (r,p) => (G[p]?.series.find(s => s.key == r.key) || {}).gain || 0;
+  const rows = keys.map(key => ({key})).sort((a,b) => P.reduce((t,p)=>t+val(b,p)-val(a,p),0)).slice(0,14);
+  pairRows($("gains"), rows, r => `<b>${esc(r.key.replaceAll("_"," "))}</b>`, val);
+  $("gainsub").textContent = P.filter(p => G[p]).map(p => `${NAME[p]}: last ${G[p].days} days`).join(" · ");
+}
+for (const [id,p] of [["topyt","youtube"],["topig","instagram"]])
+  $(id).innerHTML = `<tr><th>Video</th><th>Series</th><th class="n">Views</th></tr>` + R.top[p].map(v =>
+    `<tr><td>${v.permalink?`<a href="${esc(v.permalink)}">${esc(v.title.slice(0,70))}</a>`:esc(v.title.slice(0,70))}</td><td>${esc(v.series.replaceAll("_"," "))}</td><td class="n">${fmt(v.views)}</td></tr>`).join("");
+$("foot").textContent = `Generated ${R.generated_at.slice(0,16).replace("T"," ")} UTC by vf analytics report. Group comparisons use videos at least ${R.mature_days} days old (${R.counts.mature} of ${R.counts.videos}). Medians, not averages, so one viral video does not hide a weak series.`;
+
+const days = [...new Set(P.flatMap(p => R.daily[p].map(d => d.day)))].sort();
+function lineChart(box, small) {
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true;
+  const draw = () => {
+    const W = box.clientWidth, H = box.clientHeight, m = {l: 44, r: 16, t: 14, b: small ? 22 : 28};
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, step = iw / Math.max(days.length - 1, 1);
+    const x = i => m.l + (small ? (i + .5) * iw / days.length : i * step);
+    const val = (p,d) => (R.daily[p].find(r => r.day == d) || {})[small ? "uploads" : "median"];
+    const max = Math.max(1, ...P.flatMap(p => days.map(d => val(p,d) || 0)));
+    const nice = Math.pow(10, Math.floor(Math.log10(max))), top = Math.ceil(max / nice) * nice, y = v => m.t + ih - v / top * ih;
+    const ticks = [0, top/2, top];
+    let s = ticks.map(t => `<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end">${fmt(t)}</text>`).join("");
+    const every = Math.ceil(days.length / Math.max(2, Math.floor(iw / 70)));
+    if (!small) s += days.map((d,i) => i % every ? "" : `<text x="${x(i)}" y="${H-8}" text-anchor="middle">${d.slice(5)}</text>`).join("");
+    if (small) {
+      const bw = Math.max(1, iw / days.length / 2 - 2);
+      s += P.map((p,j) => days.map((d,i) => { const v = val(p,d) || 0; return `<rect x="${x(i) - bw - 1 + j*(bw+2)}" y="${y(v)}" width="${bw}" height="${ih + m.t - y(v)}" rx="2" fill="${C[p]}"/>`; }).join("")).join("");
+    } else {
+      const fresh = days.findIndex(d => P.some(p => (R.daily[p].find(r => r.day==d) || {}).fresh));
+      if (fresh >= 0) s += `<rect x="${x(fresh) - step/2}" y="${m.t}" width="${W - m.r - x(fresh) + step/2}" height="${ih}" fill="var(--panel)"/><text x="${W-m.r-4}" y="${m.t+14}" text-anchor="end">fresh</text>`;
+      s += ticks.map(t => `<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/>`).join("");
+      for (const p of P) {
+        const pts = days.map((d,i) => [x(i), val(p,d)]).filter(q => q[1] != null);
+        s += `<polyline fill="none" stroke="${C[p]}" stroke-width="2" stroke-linejoin="round" points="${pts.map(q => `${q[0]},${y(q[1])}`).join(" ")}"/>`;
+        s += pts.map(q => `<circle cx="${q[0]}" cy="${y(q[1])}" r="4" fill="${C[p]}" stroke="var(--bg)" stroke-width="2"/>`).join("");
+      }
+      s += `<line id="cross" y1="${m.t}" y2="${m.t+ih}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`;
+    }
+    box.innerHTML = `<svg role="img" aria-label="${small?"Uploads per day":"Median views per video by publish day"}">${s}</svg>`;
+    box.appendChild(tip);
+    box.onpointermove = e => {
+      const r = box.getBoundingClientRect(), i = Math.max(0, Math.min(days.length-1, Math.round(small ? (e.clientX - r.left - m.l) / (iw/days.length) - .5 : (e.clientX - r.left - m.l) / step)));
+      const d = days[i], row = p => R.daily[p].find(q => q.day == d);
+      tip.hidden = false; tip.style.left = `${Math.min(Math.max(x(i), 110), W - 110)}px`; tip.style.top = `${m.t + 10}px`;
+      tip.innerHTML = `<b>${esc(d)}</b>${P.map(p => { const q = row(p); return q ? `<br>${NAME[p]}: ${small ? fmt(q.uploads)+" uploads" : "median "+fmt(q.median)+" · "+fmt(q.uploads)+" videos"}` : ""; }).join("")}<br>mostly ${esc((row("youtube")||row("instagram")).series.replaceAll("_"," "))}`;
+      const c = box.querySelector("#cross"); if (c) { c.setAttribute("x1", x(i)); c.setAttribute("x2", x(i)); c.setAttribute("visibility", "visible"); }
+    };
+    box.onpointerleave = () => { tip.hidden = true; const c = box.querySelector("#cross"); if (c) c.setAttribute("visibility", "hidden"); };
+  };
+  const ro = new ResizeObserver(draw); ro.observe(box);
+}
+lineChart($("daily"), false); lineChart($("uploads"), true);
+}
+</script>

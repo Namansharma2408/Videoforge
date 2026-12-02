@@ -1,0 +1,7 @@
+        {% if previous or next %}
+          <nav class="pagination" aria-label="Video pages">
+            {% if previous %}<a href="{{ previous }}" rel="prev">← Previous</a>{% else %}<span></span>{% endif %}
+            <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+            {% if next %}<a href="{{ next }}" rel="next">Next →</a>{% else %}<span></span>{% endif %}
+          </nav>
+        {% endif %}

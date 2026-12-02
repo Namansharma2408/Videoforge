@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "skills": {
+    "research": {
+      "file": "research.md",
+      "activation": "Research and review only. Load whenever claims or historical/context footage are introduced.",
+      "output_contract": "DocumentarySpec.claims / Source and source_license_manifest.json"
+    },
+    "screenwriting": {
+      "file": "screenwriting.md",
+      "activation": "After research and before storyboarding. Load for script drafting, critique, or shortening.",
+      "output_contract": "screenplay.json / DocumentarySpec Chapter and Sequence"
+    },
+    "direction": {
+      "file": "direction.md",
+      "activation": "Load for every storyboard or visual revision. Resolve a shot-family recipe only when relevant to the scene.",
+      "output_contract": "storyboard.json / docs/documentary-shot-library.md"
+    },
+    "asset_presentation": {
+      "file": "asset_presentation.md",
+      "activation": "Load when footage, generated reconstructions, typography, props, charts, fonts, or 3D models appear.",
+      "output_contract": "source_license_manifest.json / asset registry contract"
+    },
+    "simulation": {
+      "file": "simulation.md",
+      "activation": "Load whenever an animated technical mechanism or chart is presented as evidence.",
+      "output_contract": "simulation contract / renderer event schema / verified_values.json"
+    },
+    "narration": {
+      "file": "narration.md",
+      "activation": "Load for casting, TTS, recording, alignment or caption work.",
+      "output_contract": "narration_manifest.json / audio_manifest.json"
+    },
+    "sound": {
+      "file": "sound.md",
+      "activation": "Load when score, ambience, foley, sonification or final mix is requested.",
+      "output_contract": "audio_manifest.json / event schema / mix report"
+    },
+    "editing": {
+      "file": "editing.md",
+      "activation": "Load after shot planning and narration alignment, before rendering, compositing, or selective rerender.",
+      "output_contract": "timeline.json / render_manifest.json"
+    },
+    "quality": {
+      "file": "quality.md",
+      "activation": "Load before every preview review, rerender selection and export.",
+      "output_contract": "qc_report.json / per-shot render manifest / preview approval record"
+    }
+  }
+}

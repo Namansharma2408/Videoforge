@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VideoForge · Published videos</title>
+  <style>{% include 'dashboard/styles.css' %}</style>
+</head>
+<body>
+  {% with current='published' %}{% include 'dashboard/navigation.html' %}{% endwith %}
+  <main class="frame">
+    <h1>Published videos</h1>
+    <p class="subtitle">View counts are checked directly with YouTube and Instagram every 24 hours.</p>
+    <div id="live-content" data-version="{{ version }}">
+      <section class="queues" aria-label="Platform verification">
+        {% for key, source in summaries.items() %}
+          {% set record = source.record %}
+          <article class="queue-card" aria-label="{{ source.label }} verification">
+            <div class="queue-heading">
+              <span class="platform-icon {{ key }}" aria-hidden="true"><span class="{{ 'play' if key == 'youtube' else 'camera' }}"></span></span>
+              <h2>{{ source.label }}</h2>
+              {% if record and record.running %}
+                <span class="pill active">Checking</span>
+              {% elif record and record.error %}
+                <span class="pill warning">Check failed</span>
+              {% elif source.stale %}
+                <span class="pill warning">Stale</span>
+              {% elif source.verified %}
+                <span class="pill active">Verified</span>
+              {% else %}
+                <span class="pill">Pending</span>
+              {% endif %}
+            </div>
+            <div class="queue-body">
+              <p class="queue-note">
+                {% if source.verified %}
+                  Last verified <time datetime="{{ source.verified.isoformat() }}">{{ source.verified.strftime('%d %b %Y, %I:%M %p %Z') }}</time>
+                {% else %}
+                  Waiting for the first successful check.
+                {% endif %}
+              </p>
+              {% if record and not record.running and record.error %}
+                <p class="job-error">{{ record.error }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </section>
+
+      <section class="library" aria-labelledby="results-title">
+        <div class="library-heading">
+          <div>
+            <h2 id="results-title">{{ page.paginator.count }} {{ 'video' if page.paginator.count == 1 else 'videos' }}</h2>
+            <p>Instagram reports organic views.</p>
+          </div>
+          <form method="get" action="/published/" class="search">
+            {% if platform %}<input type="hidden" name="platform" value="{{ platform }}">{% endif %}
+            <label class="sr-only" for="playlist-filter">Playlist</label>
+            <select id="playlist-filter" name="playlist">
+              <option value="">All playlists</option>
+              {% for key, label in playlists %}
+                <option value="{{ key }}"{% if key == playlist %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+            <label class="sr-only" for="search">Search published videos</label>
+            <input id="search" type="search" name="q" value="{{ search }}" maxlength="150" placeholder="Search videos">
+            <button type="submit">Search</button>
+          </form>
+        </div>
+        <nav class="video-filters" aria-label="Filter by platform">
+          {% for key, label, link in filters %}
+            <a href="{{ link }}"{% if platform == key %} aria-current="true"{% endif %}>{{ label }}</a>
+          {% endfor %}
+        </nav>
+        {% if page.object_list %}
+          <ul class="video-list">
+            {% for video in page.object_list %}
+              {% set is_youtube = video.platform == 'youtube' %}
+              <li class="video-row published-row">
+                <span class="platform-icon {{ video.platform }}" aria-hidden="true">
+                  <span class="{{ 'play' if is_youtube else 'camera' }}"></span>
+                </span>
+                <div class="file-title">
+                  <h3>
+                    {% if video.permalink %}
+                      <a href="{{ video.permalink }}" target="_blank" rel="noopener">{{ video.title }}</a>
+                    {% else %}
+                      {{ video.title }}
+                    {% endif %}
+                  </h3>
+                  <p>{{ video.get_platform_display() }}{% if video.published_at %} · {{ video.published_at.astimezone(display_zone).strftime('%d %b %Y') }}{% endif %}</p>
+                </div>
+                <div class="view-count{% if summaries[video.platform].stale %} stale-data{% endif %}">
+                  {% if video.views is not none %}
+                    <strong>{{ "{:,}".format(video.views) }}</strong>
+                    <span>views{% if summaries[video.platform].stale %} · Stale{% endif %}</span>
+                  {% else %}
+                    <span>Views unavailable</span>
+                  {% endif %}
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty">{{ 'No published videos match your search.' if search else 'No verified videos to display.' }}</p>
+        {% endif %}
+        {% include 'dashboard/pagination.html' %}
+      </section>
+    </div>
+  </main>
+  <script>{% include 'dashboard/live.js' %}</script>
+</body>
+</html>
